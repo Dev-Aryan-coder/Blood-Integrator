@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — 2027-01-01 (initial release, local)
+## 0.1.0 — 2027-01-02 (first release)
 
 ### Added
 - **Works on any tech stack:** The scanner knows more than 30 languages, the common web, mobile, desktop, backend, data, and game frameworks, and 13 databases. Code is checked even when the stack is unknown. Before this, it was built around React, Spring Boot, and MySQL: it did not recognise 12 of 22 sample stacks, and in 7 of them it missed the login file.

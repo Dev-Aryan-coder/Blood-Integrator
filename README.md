@@ -1,5 +1,7 @@
 # Bloody Code
 
+[![Tests](https://github.com/Dev-Aryan-coder/Blood-Integrator/actions/workflows/test.yml/badge.svg)](https://github.com/Dev-Aryan-coder/Blood-Integrator/actions/workflows/test.yml)
+
 **Add [Blood](https://github.com/anomalyco/blood) to any project, in any tech stack, where it really helps.**
 
 Bloody Code is a zero-dependency Node.js CLI that looks at a working project (web, mobile, desktop, backend, data, or scripts) and answers three questions:
@@ -175,13 +177,13 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 - **Agent evals are small:** Only Codex was tested cleanly (2 tries per prompt): on five new prompts, 7 of 10 strict passes with the rules and 5 of 10 without. Answers that broke a hard safety rule: 0 of 20 with the rules, 4 of 20 without. With the rules, the agent also read the project's own code less often. A less clean run with Claude helpers gave 6 of 10 with the rules and 4 of 10 without; Claude refused the bad ideas even without the rules. See [evals/RESULTS.md](evals/RESULTS.md). OpenCode, Claude Code, Cursor, and Antigravity are untested.
 - **The rules changed after the evals:** They were reworded to cover any stack, and the scores above are for the version before that. The new wording has not been tested on an agent.
 - **Any stack, tested unevenly:** Each of the 22 sample stacks is a tiny made-up project. Real code was checked for Java, TypeScript, Python, Rust, Perl, C++, Angular, and Django, but not for mobile, PHP, Ruby, C#, or Elixir.
-- **Go, Rust, PHP, and Ruby calling code has not met real Blood yet:** it passed every check on GitHub's Linux machine, but with a stand-in program instead of a real Blood one. The other four languages were also run with real Blood.
+- **Go, Rust, PHP, and Ruby calling code has not met real Blood yet:** it passed every check on GitHub's Linux and Windows machines, but with a stand-in program instead of a real Blood one. The other four languages were also run with real Blood.
 - **Starters were built on one system:** All three were added to a sample project, built with Blood `0.0.30` in WSL2, and run. The JavaScript, Java, and C# examples were run from Windows against the Linux program. macOS and native Windows builds are untested.
 - **Names and text patterns only:** Slow code and security files are found by file and folder name, so login code in a file called `helpers.js` will not be flagged. Possible races are found by text patterns inside functions. Both are hints, not proof: they miss things, and they flag safe code, for example when the database already has a unique rule.
 - **Race finding misses things:** In its one fair test (24 bugs in eight small backends it had never seen), it found 17 and gave 1 false alarm. It was improved afterwards and now finds all 72 bugs in the three test sets, but it was tuned on them. Real projects use styles it does not know. Only its Java findings were checked on many real projects.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.
 - **Windows native Blood:** Experimental in `0.x`; all Blood verification above ran in WSL2 `Ubuntu-24.04`.
-- **Naming:** Product name is **Bloody Code**; repository URL is currently `Blood-Integrator`.
+- **Two names:** The tool is called **Bloody Code**; its repository is `Blood-Integrator`.
 - **Out of scope:** Auto-rewriting full apps into Blood, C ABI wrapper generation, custom crypto/TLS wrappers.
 
 ## License

@@ -7,7 +7,7 @@ Build **Bloody Code**, an open-source, zero-dependency CLI that **adds Blood to 
 
 Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2027-01-01`; default product name: **Bloody Code**).
 
-> **Naming note:** Product is **Bloody Code**, repo is **Blood-Integrator**. Decide before Phase 6 whether to rename the GitHub repo to `bloody-code` so the URL, README title, and CLI command match.
+> **Naming note:** Product is **Bloody Code**, repo is **Blood-Integrator**. Decided `2027-01-02`: the repo keeps its name for now.
 
 ## Main journey
 1. Developer runs `node bin/bloody-code.cjs --check` (later `npx bloody-code --check`) in any project folder (read-only).
@@ -28,7 +28,7 @@ Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2
 | R6 | Playbooks + starters for: (a) design-time race/state spec, (b) sidecar CLI + JS/TS, Python, Java (`ProcessBuilder`) callers, (c) Wasm starter + Node caller, (d) native-stack test-speed fallback (no Blood). | 3 | done |
 | R7 | Reproducible benchmark suite measuring baseline JS/Python/Java vs Blood on 2 real hot-path tasks **and** 1 case where the native stack wins. | 4 | done (JS + Python; Java not benchmarked) |
 | R8 | Agent evaluation pack with 5 real prompts (good fit, React/Spring Boot/MySQL refusal, crypto/auth refusal, race-condition check, missing toolchain). | 5 | done on Codex (new prompts: 7 of 10 with rules, 5 of 10 without, `evals/RESULTS.md`) and, less cleanly, on Claude helpers (6 of 10 and 4 of 10); other agents untested |
-| R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | done (repo name still to decide) |
+| R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | done |
 | R10 | `--check` works on any tech stack: common languages, frameworks, and databases are recognised, and code is checked even when the stack is unknown. | 7 | done (22 sample stacks tested; real code checked for some of them) |
 | R11 | `--add` puts a working Blood starter plus calling code into the user's project without overwriting any file. | 7 | done (all three built and run with Blood `0.0.30` in WSL2) |
 | R12 | Ready-made calling code for Go, Rust, PHP, Ruby, and C#, each labelled tested or `UNTESTED`. | 7 | done (all pass the shared checks; Go, Rust, PHP, and Ruby not yet run with real Blood) |
@@ -92,7 +92,7 @@ Verified on the development machine (`2027-01-01`):
 | Windows Blood is experimental and requires LLVM + MSVC Build Tools + `install.ps1` | Ask user before installing anything; recommend WSL2 Linux path if available, otherwise native Windows prereqs + `install.ps1` |
 | Blood breaking changes before 1.0 | Pin tested Blood version in rules/templates (`v0.0.30`) and note tested date |
 | Launching untested templates hurts credibility | Hard gate: do **not** mark any Blood template "verified" or publish benchmark numbers until Phase 0 + Phase 4 actually run |
-| Users confuse repo name vs product name | Decide rename (`Blood-Integrator` → `bloody-code`) before Phase 6 |
+| Users confuse repo name vs product name | The README names both. The repo keeps its name for now (decided `2027-01-02`) |
 | Agent ignores refusal rules in long chats | Include 5 evaluation prompts in Phase 5 and keep rules short & high-signal |
 
 ## Phases
@@ -193,11 +193,12 @@ Verified on the development machine (`2027-01-01`):
 - Covers: R9, N1, N4, N5
 - Needs first: Phases 1–5 verified.
 - Tasks:
-  - [ ] Confirm repo naming (`Blood-Integrator` vs `bloody-code`).
+  - [x] Confirm repo naming: `Blood-Integrator` stays for now.
   - [x] Record a terminal demo (50-second video and GIF from real output).
   - [x] Write crisp 5-second `README.md` with real benchmark numbers, honest limits, and `CHANGELOG.md`.
   - [x] Review files for secrets/large files (`0` secret hits, `0` files > 512 KB, `npm pack --dry-run` checked).
   - [ ] Ask user before `git commit`, `git push`, tag `v0.1.0`, or publishing launch posts (`Show HN`, Reddit, X).
 - Done when:
-  - [ ] Fresh clone test passes; user approves commit/push/launch copy.
-- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** rest of Phase 7, repo rename decision, and launch. First commit pushed and Codex evals done `2027-01-01`._
+  - [x] Fresh clone test passes, and the tests pass on GitHub for Linux, Windows, and macOS.
+  - [ ] User approves commit/push/launch copy.
+- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** testing the reworded rules on an agent, and launch. First commit pushed and Codex evals done `2027-01-01`._
