@@ -1,0 +1,63 @@
+namespace blood_wordcount
+
+pub struct Counts {
+    bytes: u64
+    lines: u64
+    words: u64
+}
+
+pub fn count_bytes(data: [u8]) -> Counts {
+    let n = data.len()
+    let lines: u64 = 0
+    let words: u64 = 0
+    let in_word = false
+    let i: u64 = 0
+    while (i < n) {
+        let b = data[i]
+        if (b == 10) {
+            lines += 1
+        }
+        let is_space = b == 32 || b == 9 || b == 10 || b == 13 || b == 11 || b == 12
+        if (is_space) {
+            in_word = false
+        } else if (!in_word) {
+            words += 1
+            in_word = true
+        }
+        i += 1
+    }
+    Counts { bytes: n, lines, words }
+}
+
+pub fn format_json(c: Counts) -> str {
+    "{\"bytes\":${c.bytes},\"lines\":${c.lines},\"words\":${c.words}}\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let bytes = std.sys.Stdio.read_all_bytes(67108864)?
+    let counts = count_bytes(bytes.view_of())
+    std.sys.Stdio.write_out(format_json(counts))?
+}
+
+test "counts empty input" {
+    let b = std.bytes.of_str("")
+    let c = count_bytes(b.view_of())
+    assert c.bytes == 0 && c.lines == 0 && c.words == 0
+    assert format_json(c) == "{\"bytes\":0,\"lines\":0,\"words\":0}\n"
+}
+
+test "counts multiline words and crlf" {
+    let b = std.bytes.of_str("hello  world\r\nsecond\tline\n")
+    let c = count_bytes(b.view_of())
+    assert c.lines == 2
+    assert c.words == 4
+    assert c.bytes == 26
+}
+
+test "counts whitespace only" {
+    let b = std.bytes.of_str("   \t\r\n  ")
+    let c = count_bytes(b.view_of())
+    assert c.lines == 1
+    assert c.words == 0
+    assert c.bytes == 8
+}

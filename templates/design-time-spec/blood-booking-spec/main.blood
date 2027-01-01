@@ -1,0 +1,91 @@
+namespace booking_spec
+
+// Design-time throwaway model: 2 actors (A and B) trying to book 1 shared slot.
+// Not production code: translate every counterexample into real JUnit/SQL tests.
+
+@derive(Copy, Eq)
+pub enum ActorPhase {
+    Idle
+    SawFree
+    Confirmed
+}
+
+@derive(Copy, Eq)
+pub struct ModelState {
+    slot_taken: bool
+    a: ActorPhase
+    b: ActorPhase
+}
+
+pub fn initial_state() -> ModelState {
+    ModelState { slot_taken: false, a: .Idle, b: .Idle }
+}
+
+pub fn invariant_no_double_booking(s: ModelState) -> bool {
+    !(s.a == .Confirmed && s.b == .Confirmed)
+}
+
+// Buggy check-then-book: actor reads slot_taken, then later confirms without re-checking atomically.
+pub fn step_buggy(s: ModelState, action: u64) -> Option<ModelState> {
+    match action {
+        0 => if (s.a == .Idle && !s.slot_taken) { .Some(ModelState { slot_taken: s.slot_taken, a: .SawFree, b: s.b }) } else { .None }
+        1 => if (s.a == .SawFree) { .Some(ModelState { slot_taken: true, a: .Confirmed, b: s.b }) } else { .None }
+        2 => if (s.b == .Idle && !s.slot_taken) { .Some(ModelState { slot_taken: s.slot_taken, a: s.a, b: .SawFree }) } else { .None }
+        3 => if (s.b == .SawFree) { .Some(ModelState { slot_taken: true, a: s.a, b: .Confirmed }) } else { .None }
+        _ => .None
+    }
+}
+
+// Atomic fix: confirmation checks and sets slot_taken in one indivisible step (e.g. SQL UNIQUE constraint / CAS).
+pub fn step_atomic(s: ModelState, action: u64) -> Option<ModelState> {
+    match action {
+        0 => if (s.a == .Idle && !s.slot_taken) { .Some(ModelState { slot_taken: true, a: .Confirmed, b: s.b }) } else { .None }
+        1 => if (s.b == .Idle && !s.slot_taken) { .Some(ModelState { slot_taken: true, a: s.a, b: .Confirmed }) } else { .None }
+        _ => .None
+    }
+}
+
+fn contains_state(list: Vec<ModelState>, target: ModelState) -> bool {
+    let i: u64 = 0
+    while (i < list.len()) {
+        if (list[i] == target) {
+            return true
+        }
+        i += 1
+    }
+    false
+}
+
+fn all_states_hold(atomic: bool) -> bool {
+    let queue: Vec<ModelState> = [initial_state()]
+    let seen: Vec<ModelState> = [initial_state()]
+    let head: u64 = 0
+    while (head < queue.len()) {
+        let cur = queue[head]
+        head += 1
+        if (!invariant_no_double_booking(cur)) {
+            return false
+        }
+        let act: u64 = 0
+        let limit: u64 = if (atomic) { 2 } else { 4 }
+        while (act < limit) {
+            let next = if (atomic) { step_atomic(cur, act) } else { step_buggy(cur, act) }
+            if (next is .Some(ns)) {
+                if (!contains_state(seen, ns)) {
+                    seen.push(ns)
+                    queue.push(ns)
+                }
+            }
+            act += 1
+        }
+    }
+    true
+}
+
+test "buggy check-then-book allows double booking" {
+    assert !all_states_hold(false)
+}
+
+test "atomic claim prevents double booking in every reachable state" {
+    assert all_states_hold(true)
+}

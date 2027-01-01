@@ -1,0 +1,28 @@
+namespace blood_checksum
+
+@overflow(wrap)
+pub fn fnv1a_32_core(data: [u8]) -> u32 {
+    let hash: u32 = 2166136261
+    let i: u64 = 0
+    let n = data.len()
+    while (i < n) {
+        hash = hash ^ data[i].to_u32()
+        hash = hash * 16777619
+        i += 1
+    }
+    hash
+}
+
+@export("fnv1a_32")
+pub fn fnv1a_32(data: [u8]) -> u32 {
+    fnv1a_32_core(data)
+}
+
+test "fnv1a 32-bit standard vectors" {
+    let b0 = std.bytes.of_str("")
+    let b1 = std.bytes.of_str("a")
+    let b2 = std.bytes.of_str("foobar")
+    assert fnv1a_32_core(b0.view_of()) == 2166136261
+    assert fnv1a_32_core(b1.view_of()) == 3826002220
+    assert fnv1a_32_core(b2.view_of()) == 3214735720
+}

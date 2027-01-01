@@ -1,0 +1,28 @@
+# Project notes: Bloody Code (`Blood-Integrator`)
+
+- **Goal:** Build **Bloody Code**, a zero-dependency Node.js CLI scanner (`--check`) and multi-agent rule/template pack that teaches coding agents where Blood genuinely fits (sidecar CLIs, Wasm kernels, design-time race checks) and refuses bad fits (React/Spring Boot/MySQL tests, production crypto/TLS/auth).
+- **Decisions:**
+  - `2027-01-01`: Product name is **Bloody Code**; repo is `https://github.com/Dev-Aryan-coder/Blood-Integrator.git`.
+  - `2027-01-01`: Plain Node.js (`>=18`, `.cjs`, zero runtime deps) + built-in `node --test`, modeled after `Antigravity-Skill-Kit`.
+  - `2027-01-01`: Reference upstream `anomalyco/blood` `skills/blood/SKILL.md` instead of copying Blood syntax docs.
+- **How to run and test:**
+  - `npm test` (runs `node --test`, **56 passed**)
+  - `node bin/bloody-code.cjs --check [path] [--json]`
+  - `node bin/bloody-code.cjs --install|--update|--remove [path] [--agent auto|all|LIST] [--dry-run] [--json]`
+  - `SAVE_WASM_TO=/tmp/blood-checksum.wasm bash bench/run-wsl.sh` (inside WSL2) and `node bench/run-wasm.mjs <wasm-path>`
+- **Status:**
+  - Done: **Phase 0–4** verified live (`blood 0.0.30` in WSL2 `Ubuntu-24.04`), **Phase 5 hardening + eval pack** (`56 passed, 0 failed`), **Phase 6 prep** (`README.md`, `CHANGELOG.md`, `npm pack --dry-run` clean, 0 secrets, 0 large files).
+  - In progress: Waiting on user approval to commit & push (`v0.1.0`), repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and manual live runs of `evals/evals.json`.
+  - Next: User decides commit/push/launch.
+- **Traps:**
+  - Blood is installed in **WSL2 `Ubuntu-24.04`** (`~/.blood/bin/blood`), **not** natively on Windows.
+  - Local Blood `v0.0.30` agent skill: `~/.blood/toolchains/v0.0.30/share/skill/SKILL.md`.
+  - PowerShell 5.1 prepends a UTF-8 BOM when piping strings into `wsl -- bash -s` (start piped bash scripts with a blank line or comment).
+  - The scanner matches whole words from names (`pathTerms` and the `*_TERMS` lists in `lib/scan.cjs`), not regexes. Keep words specific: a bare `index` would flag every `index.js`. Names that mean something else go in `UNRELATED_PAIRS` (such as `zip` + `code`).
+  - The installer must edit the original text, never a newline-normalized copy, and must skip files that are not UTF-8 (`readUtf8OrNull` in `lib/install.cjs`).
+  - Benchmark timings swing a lot on this laptop. JS vs Blood Wasm is a **tie**; never present it as a win. `bench/run-wasm.mjs` times JS first without alternating, which favours Blood.
+  - On Windows, passing inner double-quoted scripts like `node -e "... \"x\" ..."` through Java `ProcessBuilder` strips quotes; prefer file paths or stdin for sidecars.
+  - Never install system tools, commit, or push without explicit user approval.
+  - Never claim Blood speeds up React/Spring Boot/MySQL native tests or ship unverified Blood templates/numbers.
+- **What the user prefers:**
+  - Direct, honest feedback with no sugarcoating and no faking.

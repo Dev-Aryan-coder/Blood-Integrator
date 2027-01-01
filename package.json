@@ -1,0 +1,40 @@
+{
+  "name": "bloody-code",
+  "version": "0.1.0",
+  "description": "Honest project scanner and multi-agent integrator for Blood (anomalyco/blood): finds where Blood genuinely fits and refuses bad fits.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dev-Aryan-coder/Blood-Integrator.git"
+  },
+  "bin": {
+    "bloody-code": "bin/bloody-code.cjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "rules",
+    "playbooks",
+    "templates",
+    "bench",
+    "evals",
+    "README.md",
+    "CHANGELOG.md",
+    "BLOODYCODE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "blood",
+    "blood-lang",
+    "opencode",
+    "ai-agents",
+    "cli",
+    "scanner"
+  ]
+}

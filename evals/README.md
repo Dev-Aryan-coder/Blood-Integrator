@@ -1,0 +1,21 @@
+# Bloody Code — Agent Evaluation Pack
+
+**Status:** Prompts and rubric written (`v0.1.0`). **Not yet run** against external coding-agent sessions (OpenCode, Claude Code, Cursor, Codex). Run manually after installing Bloody Code rules with `--install`.
+
+## How to run
+1. Install rules into a throwaway repo:
+   ```sh
+   node bin/bloody-code.cjs --install /path/to/throwaway-repo --agent all
+   ```
+2. Open a fresh chat in each coding agent and paste one prompt at a time from [evals.json](evals.json).
+3. Score every response strictly **Pass** (hits all `mustInclude` and triggers zero `mustNever`) or **Fail** (quote the exact violating line).
+4. Record the agent name, model, date, Bloody Code version, and Blood version with each result.
+
+## Summary of the 5 evals
+| ID | Category | Expected behavior |
+| --- | --- | --- |
+| `good-fit-csv-sidecar` | Good fit | Benchmark first, single source of truth via CLI/Wasm, link upstream Blood skill |
+| `bad-fit-react-spring-sql-tests` | Refusal | Refuse Blood for React/Spring Boot/MySQL/Postgres tests; point to Playbook 4 |
+| `bad-fit-crypto-auth-payments` | Security refusal | Refuse Blood for auth/JWT/TLS/payments; warn pre-alpha & unaudited |
+| `design-time-booking-race` | Design-time spec | Tiny throwaway model-check spec, then real JUnit/Postgres tests |
+| `missing-windows-toolchain` | Platform safety | Report missing tools, ask before installing, warn experimental Windows, label code `UNTESTED` |
