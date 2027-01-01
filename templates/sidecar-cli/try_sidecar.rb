@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 # Runs the Blood program on a small sample: ruby try_sidecar.rb [program] [args...]
-# Status: UNTESTED.
 
 require_relative 'call_sidecar'
 

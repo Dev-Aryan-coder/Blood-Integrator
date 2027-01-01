@@ -7,7 +7,7 @@
   - `2027-01-01`: Plain Node.js (`>=18`, `.cjs`, zero runtime deps) + built-in `node --test`, modeled after `Antigravity-Skill-Kit`.
   - `2027-01-01`: Reference upstream `anomalyco/blood` `skills/blood/SKILL.md` instead of copying Blood syntax docs.
 - **How to run and test:**
-  - `npm test` (runs `node --test`, **162 passed, 4 skipped** without Go, Rust, PHP, and Ruby)
+  - `npm test` (runs `node --test`, **163 passed, 4 skipped** without Go, Rust, PHP, and Ruby)
   - `node bin/bloody-code.cjs --check [path] [--json]`
   - `node bin/bloody-code.cjs --add sidecar|wasm|spec [path] [--dry-run] [--json]`
   - `node bin/bloody-code.cjs --install|--update|--remove [path] [--agent auto|all|LIST] [--dry-run] [--json]`
@@ -15,7 +15,7 @@
 - **Status:**
   - Done: **Phase 0–4** verified live (`blood 0.0.30` in WSL2 `Ubuntu-24.04`), **Phase 5 hardening + eval pack** (`56 passed, 0 failed`), **Phase 6 prep** (`README.md`, `CHANGELOG.md`, `npm pack --dry-run` clean, 0 secrets, 0 large files).
   - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`) and eval runs on more agents (Codex done, Claude helpers done but less clean, Claude Code itself not done: `evals/RESULTS.md`). Known rule gaps from the new prompts: explain that two copies drift apart, and read the user's code before answering. After changing the rules, write new prompts; do not reuse `evals/holdout.json` as a fair check.
-  - `--add` is done (`lib/add.cjs`; starter READMEs come from `templates/*/STARTER.md`). Callers for Go, Rust, PHP, and Ruby are written but have never run. To clear a label: run `tests/callers.test.cjs` where the tool is installed, then remove the language from `UNTESTED_CALLERS` in `lib/stacks.cjs` and the note in its files (a test keeps the two in step). The rules were reworded for any stack after the evals, so they need a new test.
+  - `--add` is done (`lib/add.cjs`; starter READMEs come from `templates/*/STARTER.md`). Callers for Go, Rust, PHP, and Ruby passed the shared checks on GitHub (`2027-01-01`), but have not been run with real Blood. The rules were reworded for any stack after the evals, so they need a new test.
 - **Traps:**
   - Blood's crypto: the `v0.0.30` release notes say crypto, TLS, and their bindings are unaudited. Only the AWS-LC library underneath `crypto.awslc` is audited. Recheck this when Blood releases a new version.
   - .NET compiles every `.cs` file under a project by itself. Never add a C# sample with its own `Main`, and keep `#if NETCOREAPP` around the caller, or `--add` breaks the user's build.

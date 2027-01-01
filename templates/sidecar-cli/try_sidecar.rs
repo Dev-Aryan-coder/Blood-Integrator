@@ -1,4 +1,4 @@
-// Runs the Blood program on a small sample. Status: UNTESTED.
+// Runs the Blood program on a small sample.
 // rustc --edition 2021 try_sidecar.rs -o bin/try-sidecar && ./bin/try-sidecar [program] [args...]
 mod call_sidecar;
 

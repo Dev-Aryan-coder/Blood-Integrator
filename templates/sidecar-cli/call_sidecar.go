@@ -1,6 +1,5 @@
 // Package sidecar runs a compiled Blood program safely: no shell, a timeout, and an output limit.
 //
-// Status: UNTESTED. Written without a Go compiler at hand, so try it before you rely on it.
 // Needs Go 1.20 or newer.
 package sidecar
 

@@ -167,6 +167,14 @@ func main() {
 `);
       mustRun('go', ['vet', './...'], dir);
       mustRun('go', ['test', './...'], dir);
+      if (process.platform !== 'win32') {
+        // The Go sample is a test that is skipped until the program exists, so give it a stand-in.
+        const bin = path.join(dir, 'blood', 'sidecar', 'bin');
+        fs.mkdirSync(bin);
+        fs.writeFileSync(path.join(bin, 'blood-wordcount'), '#!/bin/sh\ncat > /dev/null\necho \'{"bytes":24,"lines":2,"words":4}\'\n', { mode: 0o755 });
+        const sample = run('go', ['test', '-count=1', '-v', './blood/sidecar'], dir);
+        assert.match(sample.stdout, /--- PASS: TestBloodSample/, sample.stdout + sample.stderr);
+      }
       const exe = path.join(dir, process.platform === 'win32' ? 'driver.exe' : 'driver');
       mustRun('go', ['build', '-o', exe, '.'], dir);
       return [exe];
@@ -196,9 +204,10 @@ fn main() {
 `);
       const exe = path.join(dir, process.platform === 'win32' ? 'driver.exe' : 'driver');
       mustRun('rustc', ['--edition', '2021', '-D', 'warnings', '-A', 'dead_code', '-o', exe, 'driver.rs'], dir);
-      mustRun('rustc', ['--edition', '2021', '-D', 'warnings', '-A', 'dead_code', '-o', `${exe}-try`, path.join(starter, 'try_sidecar.rs')], dir);
+      mustRun('rustc', ['--edition', '2021', '-D', 'warnings', '-A', 'dead_code', '-o', path.join(dir, 'try-it.exe'), path.join(starter, 'try_sidecar.rs')], dir);
       return [exe];
     },
+    sample: (starter) => [path.join(starter, '..', '..', 'try-it.exe')],
   },
   PHP: {
     file: 'a.php',
@@ -217,6 +226,7 @@ try {
 `);
       return ['php', '-d', 'error_reporting=-1', 'driver.php'];
     },
+    sample: (starter) => ['php', '-d', 'error_reporting=-1', path.join(starter, 'try_sidecar.php')],
   },
   Ruby: {
     file: 'a.rb',
@@ -226,6 +236,7 @@ try {
 require ${JSON.stringify(starter.replace(/\\/g, '/') + '/call_sidecar')}
 ms, max, kind, program, *args = ARGV
 input = { 'none' => '', 'text' => ${JSON.stringify(TEXT)}, 'big' => 'a' * ${BIG} }.fetch(kind)
+$stdout.binmode # Otherwise Ruby on Windows turns \\n into \\r\\n in what this driver prints.
 begin
   out = Sidecar.run(program, args, input: input, timeout: ms.to_f / 1000, max_bytes: max.to_i)
   $stdout.write('OK:', out.bytesize > 200 ? "##{out.bytesize}" : out)
@@ -235,6 +246,7 @@ end
 `);
       return ['ruby', '-w', 'driver.rb'];
     },
+    sample: (starter) => ['ruby', '-w', path.join(starter, 'try_sidecar.rb')],
   },
 };
 
@@ -276,6 +288,12 @@ for (const [language, spec] of Object.entries(LANGUAGES)) {
       const runaway = call('runaway', { timeout: 20000, max: 1000000 });
       assert.match(runaway.out, /^ERR:.*exceeded 1000000 bytes/i);
       assert.ok(runaway.ms < 15000, `took ${runaway.ms} ms to stop endless output`);
+
+      if (spec.sample) {
+        const [sampleCmd, ...sampleArgs] = spec.sample(path.join(dir, 'blood', 'sidecar'));
+        const sample = run(sampleCmd, [...sampleArgs, process.execPath, child, 'echo'], dir);
+        assert.equal(sample.stdout.replace(/\r/g, ''), 'hello world\nsecond line\n', `${sample.error || ''} ${sample.stderr}`);
+      }
 
       // No bare "*" here: on Windows java.exe and ruby.exe expand it themselves before the driver sees it.
       const extra = ['a b', '$HOME', '; echo hi', '%PATH%'];

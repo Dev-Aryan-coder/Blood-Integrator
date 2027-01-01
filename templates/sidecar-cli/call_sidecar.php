@@ -1,6 +1,5 @@
 <?php
 // Runs a compiled Blood program safely: no shell, a timeout, and an output limit.
-// Status: UNTESTED. Written without PHP at hand, so try it before you rely on it.
 // Needs PHP 7.4 or newer, with proc_open allowed (some shared hosts turn it off).
 
 declare(strict_types=1);

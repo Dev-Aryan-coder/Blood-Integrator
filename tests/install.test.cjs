@@ -228,3 +228,20 @@ test('CLI handles --install --dry-run --json, conflicting modes, unknown agent, 
     cleanup(dir);
   }
 });
+
+test('a file where a folder is needed is left alone and explained, and the other targets still install', () => {
+  const dir = makeTempDir({ '.cursor': 'my file', 'AGENTS.md': '# Mine\n' });
+  try {
+    for (const mode of ['install', 'update', 'remove']) {
+      const { actions } = manageRules(dir, { mode, agents: 'agents,cursor' });
+      const cursor = actions.find((a) => a.agent === 'cursor');
+      assert.equal(cursor.status, 'kept', mode);
+      assert.match(cursor.reason, /"\.cursor" exists and is not a folder/);
+      assert.notEqual(actions.find((a) => a.agent === 'agents').status, 'kept');
+    }
+    assert.equal(fs.readFileSync(path.join(dir, '.cursor'), 'utf8'), 'my file');
+    assert.equal(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), '# Mine\n');
+  } finally {
+    cleanup(dir);
+  }
+});

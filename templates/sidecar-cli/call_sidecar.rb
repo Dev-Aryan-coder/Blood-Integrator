@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 # Runs a compiled Blood program safely: no shell, a timeout, and an output limit.
-# Status: UNTESTED. Written without Ruby at hand, so try it before you rely on it.
 # Needs Ruby 2.7 or newer. Uses only the standard library.
 
 require 'open3'

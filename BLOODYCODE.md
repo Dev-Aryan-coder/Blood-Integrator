@@ -31,7 +31,7 @@ Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2
 | R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | done (repo name still to decide) |
 | R10 | `--check` works on any tech stack: common languages, frameworks, and databases are recognised, and code is checked even when the stack is unknown. | 7 | done (22 sample stacks tested; real code checked for some of them) |
 | R11 | `--add` puts a working Blood starter plus calling code into the user's project without overwriting any file. | 7 | done (all three built and run with Blood `0.0.30` in WSL2) |
-| R12 | Ready-made calling code for Go, Rust, PHP, Ruby, and C#, each labelled tested or `UNTESTED`. | 7 | partial (C# tested; Go, Rust, PHP, and Ruby written but `UNTESTED`) |
+| R12 | Ready-made calling code for Go, Rust, PHP, Ruby, and C#, each labelled tested or `UNTESTED`. | 7 | done (all pass the shared checks; Go, Rust, PHP, and Ruby not yet run with real Blood) |
 | R13 | `--check` reads code for possible races, not only file names, and calls them hints. | 7 | done (fair test on unseen backends: 17 of 24 found, 1 false alarm; improved since) |
 | N1 | Never claim Blood runs or speeds up a stack's own app, UI, or database tests (React, Spring Boot, MySQL, PostgreSQL, or any other). | 1, 2, 3, 6 | done (enforced in 1–3; check again in 6) |
 | N2 | Never duplicate Blood's full syntax/std docs inside this repo (avoid stale copies). | 2, 3 | done |
@@ -183,10 +183,10 @@ Verified on the development machine (`2027-01-01`):
   - [x] Build `--add sidecar|wasm|spec [path]` with `--dry-run`, never overwriting a file.
   - [x] Add calling code for Go, Rust, PHP, Ruby, and C#.
   - [x] Test a fresh clone from GitHub and every README step.
-  - [ ] Run the Go, Rust, PHP, and Ruby checks on a machine that has those tools (`.github/workflows/test.yml` does this on GitHub), then remove their `UNTESTED` labels.
+  - [x] Run the Go, Rust, PHP, and Ruby checks on a machine that has those tools (`.github/workflows/test.yml` does this on GitHub), then remove their `UNTESTED` labels.
   - [ ] Test the reworded rules on an agent with new prompts.
 - Done when:
-  - [x] All tests pass (`162 passed, 0 failed, 4 skipped` because Go, Rust, PHP, and Ruby are not installed here).
+  - [x] All tests pass (`163 passed, 0 failed, 4 skipped` on the development machine, because Go, Rust, PHP, and Ruby are not installed here).
   - [x] `--add` puts a starter into a fresh project and that starter really runs.
 
 ### Phase 6: README, demo, and public launch

@@ -1,6 +1,5 @@
 <?php
 // Runs the Blood program on a small sample: php try_sidecar.php [program] [args...]
-// Status: UNTESTED.
 
 declare(strict_types=1);
 

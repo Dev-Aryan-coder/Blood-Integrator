@@ -209,8 +209,7 @@ test('the added README matches the project and has no dead links or unfilled par
   const elixir = read({ 'a.ex': 'x' }, 'sidecar');
   assert.match(elixir, /no ready-made calling code for Elixir/i);
   assert.match(elixir, /timeout/i);
-  assert.match(read({ 'a.php': 'x' }, 'sidecar'), /UNTESTED/);
-  assert.doesNotMatch(js, /UNTESTED/);
+  assert.match(read({ 'a.php': 'x' }, 'sidecar'), /php try_sidecar\.php/);
   assert.doesNotMatch(read({ 'a.cs': 'x' }, 'sidecar'), /UNTESTED|TrySidecar/);
   for (const starter of Object.keys(STARTERS)) assert.match(read({ 'a.js': 'x' }, starter), /measure|throwaway/i);
 });

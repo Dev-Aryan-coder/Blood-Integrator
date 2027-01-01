@@ -1,6 +1,5 @@
 //! Runs a compiled Blood program safely: no shell, a timeout, and an output limit.
 //!
-//! Status: UNTESTED. Written without a Rust compiler at hand, so try it before you rely on it.
 //! Uses only the standard library.
 
 use std::io::{self, Read, Write};

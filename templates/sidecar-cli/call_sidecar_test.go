@@ -1,5 +1,3 @@
-// Status: UNTESTED. Written without a Go compiler at hand.
-
 package sidecar
 
 import (
