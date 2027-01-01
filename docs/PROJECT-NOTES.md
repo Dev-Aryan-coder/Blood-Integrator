@@ -12,7 +12,7 @@
   - `SAVE_WASM_TO=/tmp/blood-checksum.wasm bash bench/run-wsl.sh` (inside WSL2) and `node bench/run-wasm.mjs <wasm-path>`
 - **Status:**
   - Done: **Phase 0–4** verified live (`blood 0.0.30` in WSL2 `Ubuntu-24.04`), **Phase 5 hardening + eval pack** (`56 passed, 0 failed`), **Phase 6 prep** (`README.md`, `CHANGELOG.md`, `npm pack --dry-run` clean, 0 secrets, 0 large files).
-  - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and eval runs on more agents with new prompts (Codex done: `evals/RESULTS.md`).
+  - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and eval runs on more agents (Codex done, Claude helpers done but less clean, Claude Code itself not done: `evals/RESULTS.md`). Known rule gaps from the new prompts: explain that two copies drift apart, and read the user's code before answering. After changing the rules, write new prompts; do not reuse `evals/holdout.json` as a fair check.
   - Next: User decides on the launch.
 - **Traps:**
   - Blood is installed in **WSL2 `Ubuntu-24.04`** (`~/.blood/bin/blood`), **not** natively on Windows.

@@ -100,13 +100,13 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 | `templates/wasm-kernel/` | Verified `blood-checksum` (`4.2 KB`, zero host imports) + tested Node.js loader |
 | `templates/design-time-spec/` | Verified `blood-booking-spec` (proves check-then-book race vs atomic fix) |
 | `bench/` | Reproducible WSL2 + Node.js benchmark scripts and real measured results |
-| `evals/` | 5 agent evaluation prompts, strict pass/fail rubric, and [results](evals/RESULTS.md) |
+| `evals/` | 10 agent evaluation prompts (5 held out), strict pass/fail rubric, and [results](evals/RESULTS.md) |
 | `tests/` | 56 unit/integration tests across Node, Python, Java, and WebAssembly |
 
 ---
 
 ## Honest limits (what is NOT done yet)
-- **Agent evals are small:** Tested on one agent only (Codex, 2 tries per prompt): 7 of 10 strict passes with the rules, 0 of 10 without. The rules were tuned on the same prompts. See [evals/RESULTS.md](evals/RESULTS.md). OpenCode, Claude Code, Cursor, and Antigravity are untested.
+- **Agent evals are small:** Only Codex was tested cleanly (2 tries per prompt): on five new prompts, 7 of 10 strict passes with the rules and 5 of 10 without. Answers that broke a hard safety rule: 0 of 20 with the rules, 4 of 20 without. With the rules, the agent also read the project's own code less often. A less clean run with Claude helpers gave 6 of 10 with the rules and 4 of 10 without; Claude refused the bad ideas even without the rules. See [evals/RESULTS.md](evals/RESULTS.md). OpenCode, Claude Code, Cursor, and Antigravity are untested.
 - **Names only:** The scanner judges source files by file and folder name, not by reading the code. Login code in a file called `helpers.js` will not be flagged, so review candidates yourself.
 - **Demo GIF:** Not recorded yet.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.

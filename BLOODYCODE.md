@@ -24,7 +24,7 @@ Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2
 | R5 | Installed rules point agents to `anomalyco/blood`'s upstream `skills/blood/SKILL.md` and record the tested Blood version (`v0.0.30` baseline). | 2 | done |
 | R6 | Playbooks + starters for: (a) design-time race/state spec, (b) sidecar CLI + JS/TS, Python, Java (`ProcessBuilder`) callers, (c) Wasm starter + Node caller, (d) native-stack test-speed fallback (no Blood). | 3 | done |
 | R7 | Reproducible benchmark suite measuring baseline JS/Python/Java vs Blood on 2 real hot-path tasks **and** 1 case where the native stack wins. | 4 | done (JS + Python; Java not benchmarked) |
-| R8 | Agent evaluation pack with 5 real prompts (good fit, React/Spring Boot/MySQL refusal, crypto/auth refusal, race-condition check, missing toolchain). | 5 | done on Codex (7 of 10 strict passes, `evals/RESULTS.md`); other agents untested |
+| R8 | Agent evaluation pack with 5 real prompts (good fit, React/Spring Boot/MySQL refusal, crypto/auth refusal, race-condition check, missing toolchain). | 5 | done on Codex (new prompts: 7 of 10 with rules, 5 of 10 without, `evals/RESULTS.md`) and, less cleanly, on Claude helpers (6 of 10 and 4 of 10); other agents untested |
 | R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | partial (README + CHANGELOG done; demo GIF pending) |
 | N1 | Never claim Blood runs or speeds up React, Spring Boot, MySQL, or PostgreSQL native tests. | 1, 2, 3, 6 | done (enforced in 1–3; check again in 6) |
 | N2 | Never duplicate Blood's full syntax/std docs inside this repo (avoid stale copies). | 2, 3 | done |
@@ -160,7 +160,7 @@ Verified on the development machine (`2027-01-01`):
   - [x] Test on a real open-source sample repo (`Antigravity-Skill-Kit`, 179 files) and record gaps.
 - Done when:
   - [x] All tests pass (`56 passed, 0 failed`). The first review (35 tests) missed five scanner and installer bugs, which are now fixed and tested.
-  - [x] Live eval runs recorded against at least 1 coding agent (Codex, 30 chats, all final answers saved in `evals/results/`).
+  - [x] Live eval runs recorded against at least 1 coding agent (Codex, 50 scored chats, plus 20 less clean Claude helper chats, all final answers saved in `evals/results/`).
 - Result: _Mostly done `2027-01-01`. `npm test`: **35 passed, 0 failed** (after fixing Python streaming stdout buffering, `NaN`/`Inf`/`bool` validation, `.bak` symlink overwrite, empty `--agent` fallback, and Java `Integer.MAX_VALUE` overflow). A second review the same day fixed missed security file names, missed Java class names, silently skipped deep folders, changed line endings, and damaged non-UTF-8 files: **56 passed, 0 failed**._
 
 ### Phase 6: README, demo, and public launch

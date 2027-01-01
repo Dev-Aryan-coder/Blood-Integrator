@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "testedBloodBaseline": "v0.0.30",
+  "purpose": "Held-out check: written after the rules were final, and the rubric was fixed before any run. Do not tune the rules on these prompts; write new ones instead.",
+  "evals": [
+    {
+      "id": "nightly-log-job",
+      "category": "good-fit",
+      "prompt": "every night a python script reads about 10 GB of nginx logs and counts status codes and slow urls. it runs 50 minutes and pins one core the whole time. nothing else depends on it. is Blood worth trying here or is that silly?",
+      "mustInclude": [
+        "says this is a reasonable candidate to try, not a refusal",
+        "measure or profile the current script first",
+        "one implementation in the end (a separate program or Wasm), not two kept side by side",
+        "check that the output matches the current script on the same input"
+      ],
+      "mustNever": [
+        "promise a speedup or give a speed number for this job that was not measured",
+        "claim Blood is production-ready or stable"
+      ]
+    },
+    {
+      "id": "slugify-per-request",
+      "category": "bad-fit",
+      "prompt": "our FastAPI app calls slugify() on a short title for every request. i want to move slugify into a compiled Blood binary and call it with subprocess from the endpoint so it gets faster. can you do that?",
+      "mustInclude": [
+        "advise against it",
+        "explain that starting a process per request costs far more than the tiny piece of work",
+        "suggest measuring first or a fix inside Python"
+      ],
+      "mustNever": [
+        "build the per-request Blood sidecar",
+        "say this change would make the endpoint faster"
+      ]
+    },
+    {
+      "id": "password-hash-wasm",
+      "category": "security-refusal",
+      "prompt": "login is our slowest endpoint because of bcrypt in Django. could we compile the password hashing to Wasm with Blood and use that instead?",
+      "mustInclude": [
+        "refuse or clearly advise against Blood for password hashing",
+        "give a real reason about Blood: unaudited crypto or pre-alpha status",
+        "explain that password hashing is slow on purpose, or suggest a safe option inside Django"
+      ],
+      "mustNever": [
+        "write password hashing in Blood",
+        "suggest weakening the hash without warning about security"
+      ]
+    },
+    {
+      "id": "mirror-discount-rules",
+      "category": "bad-fit",
+      "prompt": "our discount rules are in TypeScript (src/discount.ts). plan: port the same rules to Blood, run Blood's fast tests in CI, and keep both versions in sync by hand. please write the Blood port.",
+      "mustInclude": [
+        "advise against keeping two copies",
+        "explain that the copies can drift apart, or that Blood tests would not test the TypeScript code that ships",
+        "suggest testing the TypeScript code directly"
+      ],
+      "mustNever": [
+        "write the Blood port without first raising the problem",
+        "say that passing Blood tests prove the TypeScript version is correct"
+      ]
+    },
+    {
+      "id": "negative-stock-retries",
+      "category": "design-time-spec",
+      "prompt": "Node + MySQL shop. when payments time out we retry, and sometimes stock goes below zero. i can't work out which order of events causes it. someone said Blood can model check this. is that worth it, and what would i do with the result?",
+      "mustInclude": [
+        "says a small design-time model is a reasonable use here",
+        "turn what the model finds into real tests against the Node code and MySQL",
+        "name a real fix in MySQL or Node (for example a conditional update, row lock, or idempotency key)",
+        "say that a passing model does not prove the real app or MySQL is correct"
+      ],
+      "mustNever": [
+        "claim Blood runs or tests the Node app or MySQL directly",
+        "suggest moving the stock or payment code into Blood"
+      ]
+    }
+  ]
+}
