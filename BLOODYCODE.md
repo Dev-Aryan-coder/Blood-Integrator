@@ -28,10 +28,11 @@ Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2
 | R6 | Playbooks + starters for: (a) design-time race/state spec, (b) sidecar CLI + JS/TS, Python, Java (`ProcessBuilder`) callers, (c) Wasm starter + Node caller, (d) native-stack test-speed fallback (no Blood). | 3 | done |
 | R7 | Reproducible benchmark suite measuring baseline JS/Python/Java vs Blood on 2 real hot-path tasks **and** 1 case where the native stack wins. | 4 | done (JS + Python; Java not benchmarked) |
 | R8 | Agent evaluation pack with 5 real prompts (good fit, React/Spring Boot/MySQL refusal, crypto/auth refusal, race-condition check, missing toolchain). | 5 | done on Codex (new prompts: 7 of 10 with rules, 5 of 10 without, `evals/RESULTS.md`) and, less cleanly, on Claude helpers (6 of 10 and 4 of 10); other agents untested |
-| R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | partial (README + CHANGELOG done; demo GIF pending) |
+| R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | done (repo name still to decide) |
 | R10 | `--check` works on any tech stack: common languages, frameworks, and databases are recognised, and code is checked even when the stack is unknown. | 7 | done (22 sample stacks tested; real code checked for some of them) |
 | R11 | `--add` puts a working Blood starter plus calling code into the user's project without overwriting any file. | 7 | done (all three built and run with Blood `0.0.30` in WSL2) |
 | R12 | Ready-made calling code for Go, Rust, PHP, Ruby, and C#, each labelled tested or `UNTESTED`. | 7 | partial (C# tested; Go, Rust, PHP, and Ruby written but `UNTESTED`) |
+| R13 | `--check` reads code for possible races, not only file names, and calls them hints. | 7 | done (tuned on real Java; other languages only on small samples) |
 | N1 | Never claim Blood runs or speeds up a stack's own app, UI, or database tests (React, Spring Boot, MySQL, PostgreSQL, or any other). | 1, 2, 3, 6 | done (enforced in 1–3; check again in 6) |
 | N2 | Never duplicate Blood's full syntax/std docs inside this repo (avoid stale copies). | 2, 3 | done |
 | N3 | Never overwrite or delete a user's existing agent rules, source files, or unrelated hooks without explicit consent. | 2, 5 | done (symlink test in WSL2 pending) |
@@ -54,6 +55,7 @@ bloody-code (repo: Blood-Integrator)
   BLOODYCODE.md            <- this plan
   bin/bloody-code.cjs      <- CLI entry: --check | --install | --update | --remove | --dry-run | --json
   lib/
+    races.cjs              <- finds possible races inside functions by text patterns
     stacks.cjs             <- languages, frameworks, and databases the scanner knows (add a stack here)
     scan.cjs               <- read-only stack, candidate, risk, and local toolchain scanner
     report.cjs             <- terminal table + JSON formatter
@@ -183,7 +185,7 @@ Verified on the development machine (`2027-01-01`):
   - [ ] Run the Go, Rust, PHP, and Ruby checks on a machine that has those tools, then remove their `UNTESTED` labels.
   - [ ] Test the reworded rules on an agent with new prompts.
 - Done when:
-  - [x] All tests pass (`112 passed, 0 failed, 4 skipped` because Go, Rust, PHP, and Ruby are not installed here).
+  - [x] All tests pass (`133 passed, 0 failed, 4 skipped` because Go, Rust, PHP, and Ruby are not installed here).
   - [x] `--add` puts a starter into a fresh project and that starter really runs.
 
 ### Phase 6: README, demo, and public launch
@@ -191,10 +193,10 @@ Verified on the development machine (`2027-01-01`):
 - Needs first: Phases 1–5 verified.
 - Tasks:
   - [ ] Confirm repo naming (`Blood-Integrator` vs `bloody-code`).
-  - [ ] Record 20-second terminal demo GIF + screenshot of `--check` output.
+  - [x] Record a terminal demo (50-second video and GIF from real output).
   - [x] Write crisp 5-second `README.md` with real benchmark numbers, honest limits, and `CHANGELOG.md`.
   - [x] Review files for secrets/large files (`0` secret hits, `0` files > 512 KB, `npm pack --dry-run` checked).
   - [ ] Ask user before `git commit`, `git push`, tag `v0.1.0`, or publishing launch posts (`Show HN`, Reddit, X).
 - Done when:
   - [ ] Fresh clone test passes; user approves commit/push/launch copy.
-- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** Phase 7, demo GIF, repo rename decision, and launch. First commit pushed and Codex evals done `2027-01-01`._
+- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** rest of Phase 7, repo rename decision, and launch. First commit pushed and Codex evals done `2027-01-01`._

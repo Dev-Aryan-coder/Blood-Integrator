@@ -7,14 +7,14 @@
   - `2027-01-01`: Plain Node.js (`>=18`, `.cjs`, zero runtime deps) + built-in `node --test`, modeled after `Antigravity-Skill-Kit`.
   - `2027-01-01`: Reference upstream `anomalyco/blood` `skills/blood/SKILL.md` instead of copying Blood syntax docs.
 - **How to run and test:**
-  - `npm test` (runs `node --test`, **112 passed, 4 skipped** without Go, Rust, PHP, and Ruby)
+  - `npm test` (runs `node --test`, **133 passed, 4 skipped** without Go, Rust, PHP, and Ruby)
   - `node bin/bloody-code.cjs --check [path] [--json]`
   - `node bin/bloody-code.cjs --add sidecar|wasm|spec [path] [--dry-run] [--json]`
   - `node bin/bloody-code.cjs --install|--update|--remove [path] [--agent auto|all|LIST] [--dry-run] [--json]`
   - `SAVE_WASM_TO=/tmp/blood-checksum.wasm bash bench/run-wsl.sh` (inside WSL2) and `node bench/run-wasm.mjs <wasm-path>`
 - **Status:**
   - Done: **Phase 0–4** verified live (`blood 0.0.30` in WSL2 `Ubuntu-24.04`), **Phase 5 hardening + eval pack** (`56 passed, 0 failed`), **Phase 6 prep** (`README.md`, `CHANGELOG.md`, `npm pack --dry-run` clean, 0 secrets, 0 large files).
-  - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and eval runs on more agents (Codex done, Claude helpers done but less clean, Claude Code itself not done: `evals/RESULTS.md`). Known rule gaps from the new prompts: explain that two copies drift apart, and read the user's code before answering. After changing the rules, write new prompts; do not reuse `evals/holdout.json` as a fair check.
+  - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`) and eval runs on more agents (Codex done, Claude helpers done but less clean, Claude Code itself not done: `evals/RESULTS.md`). Known rule gaps from the new prompts: explain that two copies drift apart, and read the user's code before answering. After changing the rules, write new prompts; do not reuse `evals/holdout.json` as a fair check.
   - `--add` is done (`lib/add.cjs`; starter READMEs come from `templates/*/STARTER.md`). Callers for Go, Rust, PHP, and Ruby are written but have never run. To clear a label: run `tests/callers.test.cjs` where the tool is installed, then remove the language from `UNTESTED_CALLERS` in `lib/stacks.cjs` and the note in its files (a test keeps the two in step). The rules were reworded for any stack after the evals, so they need a new test.
 - **Traps:**
   - .NET compiles every `.cs` file under a project by itself. Never add a C# sample with its own `Main`, and keep `#if NETCOREAPP` around the caller, or `--add` breaks the user's build.
@@ -24,7 +24,7 @@
   - Blood is installed in **WSL2 `Ubuntu-24.04`** (`~/.blood/bin/blood`), **not** natively on Windows.
   - Local Blood `v0.0.30` agent skill: `~/.blood/toolchains/v0.0.30/share/skill/SKILL.md`.
   - PowerShell 5.1 prepends a UTF-8 BOM when piping strings into `wsl -- bash -s` (start piped bash scripts with a blank line or comment).
-  - The scanner matches whole words from names (`pathTerms` and the `*_TERMS` lists in `lib/scan.cjs`), not regexes. Keep words specific: a bare `index` would flag every `index.js`. Names that mean something else go in `UNRELATED_PAIRS` (such as `zip` + `code`).
+  - The scanner finds hot paths and security files by whole words in names (`pathTerms` and the `*_TERMS` lists in `lib/scan.cjs`), not regexes. Races are found by `lib/races.cjs`: after any change there, rerun it on real projects and read what it flags. Keep words specific: a bare `index` would flag every `index.js`. Names that mean something else go in `UNRELATED_PAIRS` (such as `zip` + `code`).
   - The installer must edit the original text, never a newline-normalized copy, and must skip files that are not UTF-8 (`readUtf8OrNull` in `lib/install.cjs`).
   - Benchmark timings swing a lot on this laptop. JS vs Blood Wasm is a **tie**; never present it as a win. `bench/run-wasm.mjs` times JS first without alternating, which favours Blood.
   - On Windows, passing inner double-quoted scripts like `node -e "... \"x\" ..."` through Java `ProcessBuilder` strips quotes; prefer file paths or stdin for sidecars.

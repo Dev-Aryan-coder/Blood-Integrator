@@ -1,0 +1,5 @@
+Package {
+    name: "tournament_registration"
+    version: "0.1.0"
+    entry: "tournament_registration.main"
+}

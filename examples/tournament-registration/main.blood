@@ -1,0 +1,131 @@
+namespace tournament_registration
+
+// Throwaway model of a real Spring Boot method, registerForTournament():
+//   1. look for an existing registration of this team
+//   2. if there is none, save a new one
+// One team sends two requests (A and B) at almost the same time.
+// Rule that must always hold: a team is registered at most once.
+
+@derive(Copy, Eq)
+pub enum Phase {
+    Start
+    FoundNone
+    Done
+}
+
+@derive(Copy, Eq)
+pub struct State {
+    rows: u64
+    a: Phase
+    b: Phase
+}
+
+pub fn start() -> State {
+    State { rows: 0, a: .Start, b: .Start }
+}
+
+pub fn rule_holds(s: State) -> bool {
+    s.rows <= 1
+}
+
+// Actions: 0 = A looks, 1 = A saves, 2 = B looks, 3 = B saves.
+// With unique_rule, the database itself refuses a second row for the same team.
+pub fn step(s: State, action: u64, unique_rule: bool) -> Option<State> {
+    let after_look: Phase = if (s.rows == 0) { .FoundNone } else { .Done }
+    let after_save: u64 = if (unique_rule && s.rows > 0) { s.rows } else { s.rows + 1 }
+    match action {
+        0 => if (s.a == .Start) { .Some(State { rows: s.rows, a: after_look, b: s.b }) } else { .None }
+        1 => if (s.a == .FoundNone) { .Some(State { rows: after_save, a: .Done, b: s.b }) } else { .None }
+        2 => if (s.b == .Start) { .Some(State { rows: s.rows, a: s.a, b: after_look }) } else { .None }
+        3 => if (s.b == .FoundNone) { .Some(State { rows: after_save, a: s.a, b: .Done }) } else { .None }
+        _ => .None
+    }
+}
+
+pub fn describe(action: u64) -> str {
+    match action {
+        0 => "request A looks:  no registration yet"
+        1 => "request A saves:  team registered"
+        2 => "request B looks:  no registration yet"
+        _ => "request B saves:  team registered"
+    }
+}
+
+pub struct Visit {
+    state: State
+    parent: u64
+    action: u64
+}
+
+pub struct Outcome {
+    visits: Vec<Visit>
+    broken: Option<u64>
+}
+
+fn seen(visits: Vec<Visit>, state: State) -> bool {
+    let i: u64 = 0
+    while (i < visits.len()) {
+        if (visits[i].state == state) {
+            return true
+        }
+        i += 1
+    }
+    false
+}
+
+// Tries every order of events, shortest first, and stops at the first one that breaks the rule.
+pub fn explore(unique_rule: bool) -> Outcome {
+    let visits: Vec<Visit> = [Visit { state: start(), parent: 0, action: 9 }]
+    let head: u64 = 0
+    while (head < visits.len()) {
+        let current = visits[head].state
+        if (!rule_holds(current)) {
+            return Outcome { visits, broken: .Some(head) }
+        }
+        let action: u64 = 0
+        while (action < 4) {
+            if (step(current, action, unique_rule) is .Some(next)) {
+                if (!seen(visits, next)) {
+                    visits.push(Visit { state: next, parent: head, action })
+                }
+            }
+            action += 1
+        }
+        head += 1
+    }
+    Outcome { visits, broken: .None }
+}
+
+test "without a unique rule, a team can be registered twice" {
+    assert explore(false).broken is .Some(_)
+}
+
+test "with a unique rule, a team is registered at most once" {
+    assert explore(true).broken is .None
+}
+
+fn report(title: str, outcome: Outcome) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${title}\n")?
+    if (outcome.broken is .Some(found)) {
+        let path: Vec<u64> = []
+        let at = found
+        while (at != 0) {
+            path.push(outcome.visits[at].action)
+            at = outcome.visits[at].parent
+        }
+        let n = path.len()
+        let i: u64 = 0
+        while (i < n) {
+            std.sys.Stdio.write_out("  ${i + 1}. ${describe(path[n - 1 - i])}\n")?
+            i += 1
+        }
+        std.sys.Stdio.write_out("  BROKEN: one team, ${outcome.visits[found].state.rows} registrations\n")?
+    } else {
+        std.sys.Stdio.write_out("  OK: rule holds in all ${outcome.visits.len()} reachable states\n")?
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    report("Code as it is today:", explore(false))?
+    report("With a unique rule in the database:", explore(true))?
+}

@@ -10,6 +10,10 @@ Bloody Code is a zero-dependency Node.js CLI that looks at a working project (we
 
 Then it **adds a working Blood starter to your project** with one command, without overwriting any of your files.
 
+![Demo: finding and fixing a real double-registration bug](docs/demo/demo.gif)
+
+*A real Spring Boot backend: the scanner finds the spot, Blood finds the exact order of events, and the real Java code confirms it. [Watch as video](docs/demo/demo.mp4) or [run the model yourself](examples/tournament-registration/).*
+
 It also installs short rules so AI coding agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) follow the same advice.
 
 > **Pre-alpha notice:** Blood (`v0.0.30` tested baseline, `2027-01-01`) has no backward compatibility before 1.0, experimental Windows support, and unaudited crypto/TLS bindings. Bloody Code links to Blood's live official [`skills/blood/SKILL.md`](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) instead of copying stale syntax.
@@ -22,7 +26,7 @@ Real `--check` output (shortened) on a small sample project with Laravel, Vue, P
 
 ```text
 Bloody Code v0.1.0 — Blood Fit Report (read-only)
-VERDICT [MAYBE]: Blood might fit in isolated parts of this project: 1 hot-path file(s), 1 state/concurrency spec candidate(s). Measure your current code first. Do NOT use Blood for the main app, its UI, or its database tests. Keep Blood strictly out of 1 sensitive file(s).
+VERDICT [MAYBE]: Blood might fit in isolated parts of this project: 1 hot-path file(s), 1 state/concurrency spec candidate(s), 0 possible race(s) seen in the code. Measure your current code first. Do NOT use Blood for the main app, its UI, or its database tests. Keep Blood strictly out of 1 sensitive file(s).
 
 Languages: PHP (5), JavaScript (1), Vue (1)
 Stacks: PHP, Laravel, Node.js / JS, Vue
@@ -50,6 +54,7 @@ Do NOT use Blood here (security / auth / payments):
 | What | Support today |
 | --- | --- |
 | **Scan and advice** | More than 30 languages by file extension, from JavaScript, Python, Java, and Go to PHP, Ruby, C#, C++, Swift, Kotlin, Dart, Elixir, and Lua. Works even when there is no manifest file. |
+| **Finding races in the code** | Java, Kotlin, C#, JavaScript, TypeScript, Python, PHP, Ruby, and Go. It looks for "check, then create", "read, change, save back", and "finish twice". |
 | **Framework names** | The common ones, such as React, Angular, Vue, React Native, Electron, Spring Boot, Android, Django, Laravel, Rails, ASP.NET, Flutter, Phoenix, and Unity. An unknown framework is not named, but its code is still checked. |
 | **Databases** | MySQL, PostgreSQL, SQLite, SQL Server, Oracle, MongoDB, Redis, Cassandra, Elasticsearch, DynamoDB, ClickHouse, Firestore, and Supabase |
 | **Ready-made code to call Blood** | **Tested:** JavaScript/TypeScript, Python, Java, and C#. **Written but never run (`UNTESTED`):** Go, Rust, PHP, and Ruby. Any other language that can start a program can still call a Blood command-line tool, but you write that part yourself. |
@@ -110,7 +115,7 @@ Requires Node.js `>= 18`. Zero runtime dependencies, zero network calls, zero te
 git clone https://github.com/Dev-Aryan-coder/Blood-Integrator.git
 cd Blood-Integrator
 
-# 1. Run tests (116 built-in node:test checks; a language is skipped if its tools are missing)
+# 1. Run tests (137 built-in node:test checks; a language is skipped if its tools are missing)
 npm test
 
 # 2. Scan any project read-only
@@ -147,9 +152,10 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 | `templates/sidecar-cli/` | Verified `blood-wordcount` Blood CLI + tested Node.js, Python, Java 17, and C# callers, and `UNTESTED` Go, Rust, PHP, and Ruby callers (no shell, timeouts, bounded reads) |
 | `templates/wasm-kernel/` | Verified `blood-checksum` (`4.2 KB`, zero host imports) + tested Node.js loader |
 | `templates/design-time-spec/` | Verified `blood-booking-spec` (proves check-then-book race vs atomic fix) |
+| `examples/` | The Blood model from the demo, ready to run |
 | `bench/` | Reproducible WSL2 + Node.js benchmark scripts and real measured results |
 | `evals/` | 10 agent evaluation prompts (5 held out), strict pass/fail rubric, and [results](evals/RESULTS.md) |
-| `tests/` | 116 unit/integration tests, including 22 sample stacks and one shared set of checks for all eight calling languages |
+| `tests/` | 137 unit/integration tests, including 22 sample stacks and one shared set of checks for all eight calling languages |
 
 ---
 
@@ -159,8 +165,8 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 - **Any stack, tested unevenly:** Each of the 22 sample stacks is a tiny made-up project. Real code was checked for Java, TypeScript, Python, Rust, Perl, C++, Angular, and Django, but not for mobile, PHP, Ruby, C#, or Elixir.
 - **Four callers have never run:** Go, Rust, PHP, and Ruby were not installed on the development machine. Their shared checks in `tests/callers.test.cjs` run by themselves on any machine that has the tools.
 - **Starters were built on one system:** All three were added to a sample project, built with Blood `0.0.30` in WSL2, and run. The JavaScript, Java, and C# examples were run from Windows against the Linux program. macOS and native Windows builds are untested.
-- **Names only:** The scanner judges source files by file and folder name, not by reading the code. Login code in a file called `helpers.js` will not be flagged, so review candidates yourself.
-- **Demo GIF:** Not recorded yet.
+- **Names and text patterns only:** Slow code and security files are found by file and folder name, so login code in a file called `helpers.js` will not be flagged. Possible races are found by text patterns inside functions. Both are hints, not proof: they miss things, and they flag safe code, for example when the database already has a unique rule.
+- **Race finding was checked on real Java only:** It was tuned on real Spring Boot projects. The other eight languages have passed small made-up tests only.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.
 - **Windows native Blood:** Experimental in `0.x`; all Blood verification above ran in WSL2 `Ubuntu-24.04`.
 - **Naming:** Product name is **Bloody Code**; repository URL is currently `Blood-Integrator`.
