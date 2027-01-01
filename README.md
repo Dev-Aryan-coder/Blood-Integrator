@@ -1,8 +1,14 @@
 # Bloody Code
 
-**Stop AI coding agents from forcing [Blood](https://github.com/anomalyco/blood) into React, Spring Boot, or MySQL tests.**
+**Add [Blood](https://github.com/anomalyco/blood) to any project, in any tech stack, where it really helps.**
 
-Bloody Code is a zero-dependency Node.js CLI scanner and non-destructive multi-agent rule pack (`AGENTS.md`, `CLAUDE.md`, `.agents/`, `.cursor/rules/`, OpenCode). It inspects any project read-only, tells you **honestly** where Blood fits (isolated hot-path sidecar CLIs, tiny Wasm kernels, design-time race specs), and refuses bad fits (app/UI/DB tests, auth, payments, unaudited crypto/TLS).
+Bloody Code is a zero-dependency Node.js CLI that looks at a working project (web, mobile, desktop, backend, data, or scripts) and answers three questions:
+
+1. **Where could Blood help?** Slow parsers, scanners, and codecs, or tricky booking/stock/retry logic.
+2. **How would this project call it?** As a small command-line program, or as Wasm.
+3. **Where must it stay out?** Logins, payments, crypto, the main app, and its UI and database tests.
+
+It also installs short rules so AI coding agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) follow the same advice.
 
 > **Pre-alpha notice:** Blood (`v0.0.30` tested baseline, `2027-01-01`) has no backward compatibility before 1.0, experimental Windows support, and unaudited crypto/TLS bindings. Bloody Code links to Blood's live official [`skills/blood/SKILL.md`](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) instead of copying stale syntax.
 
@@ -10,26 +16,42 @@ Bloody Code is a zero-dependency Node.js CLI scanner and non-destructive multi-a
 
 ## See it in 5 seconds
 
-Real `--check` output (shortened) on a React + Spring Boot + MySQL + PostgreSQL mock repo:
+Real `--check` output (shortened) on a small sample project with Laravel, Vue, PostgreSQL, and Redis:
 
 ```text
 Bloody Code v0.1.0 — Blood Fit Report (read-only)
-VERDICT [MAYBE]: Do NOT use Blood for main app or DB tests. Worth evaluating Blood only on isolated candidate(s): 0 hot-path file(s), 1 state/concurrency spec candidate(s). Benchmark baseline first. Keep Blood strictly out of 1 sensitive file(s)/folder(s).
+VERDICT [MAYBE]: Blood might fit in isolated parts of this project: 1 hot-path file(s), 1 state/concurrency spec candidate(s). Measure your current code first. Do NOT use Blood for the main app, its UI, or its database tests. Keep Blood strictly out of 1 sensitive file(s).
 
-Stacks: Java, Spring Boot, Node.js / JS, TypeScript, React
-Databases: MySQL, PostgreSQL
+Languages: PHP (5), JavaScript (1), Vue (1)
+Stacks: PHP, Laravel, Node.js / JS, Vue
+Databases: PostgreSQL, Redis
 
-Skip Blood here (keep native tests):
-  - Spring Boot API/bean tests (stay in JUnit / Mockito / Testcontainers; Blood cannot run JVM/Spring)
-  - React UI tests (stay in Vitest / Jest / Playwright; Blood cannot execute JS/DOM components)
-  - MySQL / PostgreSQL query tests (Blood SQLite is not MySQL/Postgres; keep DB tests against the real engine)
-
-Do NOT use Blood here (security / auth / payments):
-  - backend/src/main/java/com/app/auth/AuthController.java
+Maybe — hot-path candidates (benchmark baseline first; single source of truth via CLI or Wasm):
+  - app/Services/CsvImportParser.php
 
 Maybe — design-time model-check candidates (check races/states before coding in native stack):
-  - backend/src/main/java/com/app/booking/BookingService.java
+  - app/Services/InventoryReservation.php
+
+How this project could call Blood:
+  - PHP: no ready-made calling code yet; start the Blood program as a subprocess
+  - JavaScript: ready-made calling code in templates/sidecar-cli/call-sidecar.mjs, templates/wasm-kernel/load-wasm.mjs
+
+Do NOT use Blood here (security / auth / payments):
+  - app/Http/Controllers/LoginController.php
 ```
+
+---
+
+## Which stacks work?
+
+| What | Support today |
+| --- | --- |
+| **Scan and advice** | More than 30 languages by file extension, from JavaScript, Python, Java, and Go to PHP, Ruby, C#, C++, Swift, Kotlin, Dart, Elixir, and Lua. Works even when there is no manifest file. |
+| **Framework names** | The common ones, such as React, Angular, Vue, React Native, Electron, Spring Boot, Android, Django, Laravel, Rails, ASP.NET, Flutter, Phoenix, and Unity. An unknown framework is not named, but its code is still checked. |
+| **Databases** | MySQL, PostgreSQL, SQLite, SQL Server, Oracle, MongoDB, Redis, Cassandra, Elasticsearch, DynamoDB, ClickHouse, Firestore, and Supabase |
+| **Ready-made code to call Blood** | **JavaScript/TypeScript, Python, and Java only.** Any other language that can start a program can still call a Blood command-line tool, but you write that part yourself for now. |
+
+Not built yet: a command that adds a working Blood starter to your project for you. Today you copy it from [`templates/`](templates/).
 
 ---
 
@@ -37,7 +59,7 @@ Maybe — design-time model-check candidates (check races/states before coding i
 
 | Verdict | Examples | Rule |
 | --- | --- | --- |
-| **Skip Blood** | React UI tests, Spring Boot/JUnit API tests, MySQL/PostgreSQL tests, Express/FastAPI CRUD | Optimize tests inside your native stack first ([Playbook 4](playbooks/04-native-test-speed.md)). Never duplicate business logic just to test it in Blood. |
+| **Skip Blood** | The main app, UI, CRUD, and app/API/database tests in any stack (for example React, Laravel, Spring Boot, Flutter, PostgreSQL) | Blood can be called by your app, but it cannot replace your framework or database. Speed up slow tests inside your own stack first ([Playbook 4](playbooks/04-native-test-speed.md)). Never duplicate business logic just to test it in Blood. |
 | **Never in prod** | Auth, login, JWT/OAuth, TLS, crypto, payments/billing, webhooks | Blood's crypto/TLS bindings are unaudited and pre-alpha has breaking changes. |
 | **Maybe (benchmark first)** | CPU-heavy CSV/log/regex parsing, compression, tiny Wasm kernels, tricky booking/retry state races | Keep **one** source of truth via sidecar CLI or Wasm, or model-check a throwaway spec before writing native code. |
 
@@ -65,7 +87,7 @@ Requires Node.js `>= 18`. Zero runtime dependencies, zero network calls, zero te
 git clone https://github.com/Dev-Aryan-coder/Blood-Integrator.git
 cd Blood-Integrator
 
-# 1. Run tests (56 built-in node:test checks)
+# 1. Run tests (91 built-in node:test checks)
 npm test
 
 # 2. Scan any project read-only
@@ -101,12 +123,14 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 | `templates/design-time-spec/` | Verified `blood-booking-spec` (proves check-then-book race vs atomic fix) |
 | `bench/` | Reproducible WSL2 + Node.js benchmark scripts and real measured results |
 | `evals/` | 10 agent evaluation prompts (5 held out), strict pass/fail rubric, and [results](evals/RESULTS.md) |
-| `tests/` | 56 unit/integration tests across Node, Python, Java, and WebAssembly |
+| `tests/` | 91 unit/integration tests, including 22 sample stacks, across Node, Python, Java, and WebAssembly |
 
 ---
 
 ## Honest limits (what is NOT done yet)
 - **Agent evals are small:** Only Codex was tested cleanly (2 tries per prompt): on five new prompts, 7 of 10 strict passes with the rules and 5 of 10 without. Answers that broke a hard safety rule: 0 of 20 with the rules, 4 of 20 without. With the rules, the agent also read the project's own code less often. A less clean run with Claude helpers gave 6 of 10 with the rules and 4 of 10 without; Claude refused the bad ideas even without the rules. See [evals/RESULTS.md](evals/RESULTS.md). OpenCode, Claude Code, Cursor, and Antigravity are untested.
+- **The rules changed after the evals:** They were reworded to cover any stack, and the scores above are for the version before that. The new wording has not been tested on an agent.
+- **Any stack, tested unevenly:** Each of the 22 sample stacks is a tiny made-up project. Real code was checked for Java, TypeScript, Python, Rust, Perl, C++, Angular, and Django, but not for mobile, PHP, Ruby, C#, or Elixir.
 - **Names only:** The scanner judges source files by file and folder name, not by reading the code. Login code in a file called `helpers.js` will not be flagged, so review candidates yourself.
 - **Demo GIF:** Not recorded yet.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.

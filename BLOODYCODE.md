@@ -1,7 +1,9 @@
 # Plan: Bloody Code (`Blood-Integrator`)
 
 ## Goal
-Build **Bloody Code**, an open-source, zero-dependency CLI scanner and multi-agent rule pack that helps developers using AI coding agents (OpenCode, Antigravity, Claude Code, Cursor, Codex) decide **where Blood genuinely fits** in existing projects (JS/TS, React, Python, Java/Spring Boot, SQL), scaffold safe single-source-of-truth helpers, and **refuse** bad Blood fits.
+Build **Bloody Code**, an open-source, zero-dependency CLI that **adds Blood to any working project, in any tech stack, where it really helps**. It finds the places where Blood fits, shows how the project can call it, scaffolds a safe starter with one source of truth, and gives AI coding agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) the same rules. It keeps Blood out of places where it would do harm.
+
+> **Direction corrected `2027-01-01`:** The original idea was Blood integration for any stack. Phases 1–6 narrowed it to React, Spring Boot, and MySQL, and focused on refusing bad fits. The scanner, rules, and docs now cover any stack. Real integration (`--add`) is Phase 7.
 
 Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2027-01-01`; default product name: **Bloody Code**).
 
@@ -9,8 +11,8 @@ Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2
 
 ## Main journey
 1. Developer runs `node bin/bloody-code.cjs --check` (later `npx bloody-code --check`) in any project folder (read-only).
-2. Bloody Code detects stack (React/JS/TS, Java/Spring Boot, Python, Go, Rust, SQL), existing agent configs, and whether `blood` / Clang / MSVC / `wasm-ld` are installed locally.
-3. It prints an honest **Blood Fit Report**: what to **skip** (e.g. React UI tests, Spring Boot/MySQL tests), what **might fit** (CPU-heavy parsers/scanners, tricky state/race rules), and local toolchain readiness.
+2. Bloody Code detects the languages, frameworks, and databases (any stack), existing agent configs, and whether `blood` / Clang / MSVC / `wasm-ld` are installed locally.
+3. It prints an honest **Blood Fit Report**: what **might fit** (CPU-heavy parsers/scanners, tricky state/race rules), how the project could call Blood, what to **skip** (the main app, its UI, and its database tests), and local toolchain readiness.
 4. Developer runs `--install --dry-run`, then `--install` to add thin, non-destructive rules for their coding agent(s) pointing to `anomalyco/blood`'s live official `skills/blood/SKILL.md` (not a stale copy).
 5. When a coding agent works on a real candidate, it follows Bloody Code's playbook: benchmark baseline first → build **one** source of truth (sidecar CLI, Wasm kernel, or design-time `verify` spec) → keep real tests in the native stack.
 
@@ -26,7 +28,10 @@ Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2
 | R7 | Reproducible benchmark suite measuring baseline JS/Python/Java vs Blood on 2 real hot-path tasks **and** 1 case where the native stack wins. | 4 | done (JS + Python; Java not benchmarked) |
 | R8 | Agent evaluation pack with 5 real prompts (good fit, React/Spring Boot/MySQL refusal, crypto/auth refusal, race-condition check, missing toolchain). | 5 | done on Codex (new prompts: 7 of 10 with rules, 5 of 10 without, `evals/RESULTS.md`) and, less cleanly, on Claude helpers (6 of 10 and 4 of 10); other agents untested |
 | R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | partial (README + CHANGELOG done; demo GIF pending) |
-| N1 | Never claim Blood runs or speeds up React, Spring Boot, MySQL, or PostgreSQL native tests. | 1, 2, 3, 6 | done (enforced in 1–3; check again in 6) |
+| R10 | `--check` works on any tech stack: common languages, frameworks, and databases are recognised, and code is checked even when the stack is unknown. | 7 | done (22 sample stacks tested; real code checked for some of them) |
+| R11 | `--add` puts a working Blood starter plus calling code into the user's project without overwriting any file. | 7 | not started |
+| R12 | Ready-made calling code for Go, Rust, PHP, Ruby, and C#, each labelled tested or `UNTESTED`. | 7 | not started |
+| N1 | Never claim Blood runs or speeds up a stack's own app, UI, or database tests (React, Spring Boot, MySQL, PostgreSQL, or any other). | 1, 2, 3, 6 | done (enforced in 1–3; check again in 6) |
 | N2 | Never duplicate Blood's full syntax/std docs inside this repo (avoid stale copies). | 2, 3 | done |
 | N3 | Never overwrite or delete a user's existing agent rules, source files, or unrelated hooks without explicit consent. | 2, 5 | done (symlink test in WSL2 pending) |
 | N4 | Never recommend Blood's unaudited crypto/TLS/auth/payments for production, and never invent benchmark numbers. | 2, 3, 4, 6 | done |
@@ -48,6 +53,7 @@ bloody-code (repo: Blood-Integrator)
   BLOODYCODE.md            <- this plan
   bin/bloody-code.cjs      <- CLI entry: --check | --install | --update | --remove | --dry-run | --json
   lib/
+    stacks.cjs             <- languages, frameworks, and databases the scanner knows (add a stack here)
     scan.cjs               <- read-only stack, candidate, risk, and local toolchain scanner
     report.cjs             <- terminal table + JSON formatter
     install.cjs            <- non-destructive marker-based/copy-safe agent rule installer
@@ -163,6 +169,20 @@ Verified on the development machine (`2027-01-01`):
   - [x] Live eval runs recorded against at least 1 coding agent (Codex, 50 scored chats, plus 20 less clean Claude helper chats, all final answers saved in `evals/results/`).
 - Result: _Mostly done `2027-01-01`. `npm test`: **35 passed, 0 failed** (after fixing Python streaming stdout buffering, `NaN`/`Inf`/`bool` validation, `.bak` symlink overwrite, empty `--agent` fallback, and Java `Integer.MAX_VALUE` overflow). A second review the same day fixed missed security file names, missed Java class names, silently skipped deep folders, changed line endings, and damaged non-UTF-8 files: **56 passed, 0 failed**._
 
+### Phase 7: Any stack and real integration (do this before the Phase 6 launch)
+- Covers: R10, R11, R12
+- Needs first: Phases 1–5.
+- Tasks:
+  - [x] Widen the scanner to any stack (`lib/stacks.cjs`) and test it on 22 sample stacks.
+  - [x] Compare old and new scanner results on real projects already on the development machine (no files lost, no new serious false alarms).
+  - [x] Rewrite the README, rules, and plan around adding Blood to any project.
+  - [ ] Build `--add sidecar|wasm|spec [path]` with `--dry-run`, never overwriting a file.
+  - [ ] Add calling code for Go, Rust, PHP, Ruby, and C#.
+  - [ ] Test the reworded rules on an agent with new prompts.
+- Done when:
+  - [x] All tests pass (`91 passed, 0 failed`).
+  - [ ] `--add` puts a starter into a fresh project and that starter really runs.
+
 ### Phase 6: README, demo, and public launch
 - Covers: R9, N1, N4, N5
 - Needs first: Phases 1–5 verified.
@@ -174,4 +194,4 @@ Verified on the development machine (`2027-01-01`):
   - [ ] Ask user before `git commit`, `git push`, tag `v0.1.0`, or publishing launch posts (`Show HN`, Reddit, X).
 - Done when:
   - [ ] Fresh clone test passes; user approves commit/push/launch copy.
-- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** demo GIF, repo rename decision, and launch. First commit pushed and Codex evals done `2027-01-01`._
+- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** Phase 7, demo GIF, repo rename decision, and launch. First commit pushed and Codex evals done `2027-01-01`._

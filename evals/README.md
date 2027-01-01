@@ -1,6 +1,6 @@
 # Bloody Code — Agent Evaluation Pack
 
-**Status:** Run on Codex (`2027-01-01`): on five new prompts, **7 of 10** strict passes with the rules and 5 of 10 without. Across all prompts, 0 rule-breaking answers in 20 with the rules and 4 in 20 without. A less clean run with Claude helpers inside the Claude desktop app gave 6 of 10 with the rules and 4 of 10 without. Details and limits: [RESULTS.md](RESULTS.md). **Not yet run** on OpenCode, Claude Code, Cursor, or Antigravity.
+**Status:** Run on Codex (`2027-01-01`): on five new prompts, **7 of 10** strict passes with the rules and 5 of 10 without. Across all prompts, 0 rule-breaking answers in 20 with the rules and 4 in 20 without. A less clean run with Claude helpers inside the Claude desktop app gave 6 of 10 with the rules and 4 of 10 without. The rules were reworded after these runs, so the scores are for the earlier version. Details and limits: [RESULTS.md](RESULTS.md). **Not yet run** on OpenCode, Claude Code, Cursor, or Antigravity.
 
 ## How to run
 1. Install rules into a throwaway repo:

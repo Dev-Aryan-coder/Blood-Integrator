@@ -1,7 +1,7 @@
 {
   "name": "bloody-code",
   "version": "0.1.0",
-  "description": "Honest project scanner and multi-agent integrator for Blood (anomalyco/blood): finds where Blood genuinely fits and refuses bad fits.",
+  "description": "Add Blood (anomalyco/blood) to any project, in any tech stack, where it really helps: a scanner, starter templates, and rules for AI coding agents.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -35,6 +35,8 @@
     "opencode",
     "ai-agents",
     "cli",
-    "scanner"
+    "scanner",
+    "integration",
+    "any-stack"
   ]
 }

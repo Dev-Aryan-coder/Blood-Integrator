@@ -3,13 +3,13 @@
 **Status:** **Verified** (`templates/design-time-spec/blood-booking-spec/`) on `blood 0.0.30` (WSL2 Ubuntu 24.04, `2027-01-01`: `blood check` ok, `passed=2 failed=0`). Uses pure Blood BFS; Blood's optional `pkg/verify` package was not installed in this template.
 
 ## Use when
-- You are about to implement tricky state transitions, retries, locks, double-booking prevention, inventory reservations, or queue/workflow rules in Java/Spring Boot, Node/TS, or Python.
+- You are about to implement tricky state transitions, retries, locks, double-booking prevention, inventory reservations, or queue/workflow rules, in any language.
 - Finding a subtle race or impossible state *before* writing production code saves hours of debugging.
 
 ## Do NOT use when
-- You want to replace JUnit, Vitest, Jest, Playwright, or pytest for the real app.
+- You want to replace the real app's own test runner (JUnit, Vitest, pytest, PHPUnit, RSpec, ...).
 - The logic is simple CRUD or UI rendering with no concurrency or tricky invariants.
-- You plan to keep a Blood copy of business rules running alongside the Java/JS copy (two copies drift apart and hide bugs).
+- You plan to keep a Blood copy of business rules running alongside the real one (two copies drift apart and hide bugs).
 
 ## Workflow
 1. Write down 2–4 plain invariants that must **never** break (example: *"Two users can never confirm the same slot at the same time"*).

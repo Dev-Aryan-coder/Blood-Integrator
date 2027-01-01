@@ -7,7 +7,7 @@ const { formatReport } = require('../lib/report.cjs');
 const { VALID_AGENT_IDS, formatInstallReport, manageRules } = require('../lib/install.cjs');
 
 const USAGE = [
-  `Bloody Code v${pkg.version} — honest Blood fit scanner & multi-agent rule installer`,
+  `Bloody Code v${pkg.version} — add Blood to any project where it really helps`,
   '',
   'Usage:',
   '  bloody-code --check [path] [--json]',

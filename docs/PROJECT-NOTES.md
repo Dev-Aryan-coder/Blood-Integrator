@@ -1,19 +1,20 @@
 # Project notes: Bloody Code (`Blood-Integrator`)
 
-- **Goal:** Build **Bloody Code**, a zero-dependency Node.js CLI scanner (`--check`) and multi-agent rule/template pack that teaches coding agents where Blood genuinely fits (sidecar CLIs, Wasm kernels, design-time race checks) and refuses bad fits (React/Spring Boot/MySQL tests, production crypto/TLS/auth).
+- **Goal:** Build **Bloody Code**, a zero-dependency Node.js CLI scanner (`--check`) and multi-agent rule/template pack that **adds Blood to any working project, in any tech stack, where it really helps** (sidecar CLIs, Wasm kernels, design-time race checks) and keeps it out of bad fits (the main app, UI and database tests, production crypto/TLS/auth).
 - **Decisions:**
   - `2027-01-01`: Product name is **Bloody Code**; repo is `https://github.com/Dev-Aryan-coder/Blood-Integrator.git`.
+  - `2027-01-01`: The project is for **any** stack. React, Spring Boot, and MySQL are only examples; do not narrow it again. All stack knowledge lives in `lib/stacks.cjs`.
   - `2027-01-01`: Plain Node.js (`>=18`, `.cjs`, zero runtime deps) + built-in `node --test`, modeled after `Antigravity-Skill-Kit`.
   - `2027-01-01`: Reference upstream `anomalyco/blood` `skills/blood/SKILL.md` instead of copying Blood syntax docs.
 - **How to run and test:**
-  - `npm test` (runs `node --test`, **56 passed**)
+  - `npm test` (runs `node --test`, **91 passed**)
   - `node bin/bloody-code.cjs --check [path] [--json]`
   - `node bin/bloody-code.cjs --install|--update|--remove [path] [--agent auto|all|LIST] [--dry-run] [--json]`
   - `SAVE_WASM_TO=/tmp/blood-checksum.wasm bash bench/run-wsl.sh` (inside WSL2) and `node bench/run-wasm.mjs <wasm-path>`
 - **Status:**
   - Done: **Phase 0–4** verified live (`blood 0.0.30` in WSL2 `Ubuntu-24.04`), **Phase 5 hardening + eval pack** (`56 passed, 0 failed`), **Phase 6 prep** (`README.md`, `CHANGELOG.md`, `npm pack --dry-run` clean, 0 secrets, 0 large files).
   - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and eval runs on more agents (Codex done, Claude helpers done but less clean, Claude Code itself not done: `evals/RESULTS.md`). Known rule gaps from the new prompts: explain that two copies drift apart, and read the user's code before answering. After changing the rules, write new prompts; do not reuse `evals/holdout.json` as a fair check.
-  - Next: User decides on the launch.
+  - Next to build: `--add` (puts a Blood starter into a project) and callers for Go, Rust, PHP, Ruby, and C#. The launch waits for these. The rules were reworded for any stack after the evals, so they need a new test.
 - **Traps:**
   - Blood is installed in **WSL2 `Ubuntu-24.04`** (`~/.blood/bin/blood`), **not** natively on Windows.
   - Local Blood `v0.0.30` agent skill: `~/.blood/toolchains/v0.0.30/share/skill/SKILL.md`.
@@ -23,6 +24,6 @@
   - Benchmark timings swing a lot on this laptop. JS vs Blood Wasm is a **tie**; never present it as a win. `bench/run-wasm.mjs` times JS first without alternating, which favours Blood.
   - On Windows, passing inner double-quoted scripts like `node -e "... \"x\" ..."` through Java `ProcessBuilder` strips quotes; prefer file paths or stdin for sidecars.
   - Never install system tools, commit, or push without explicit user approval.
-  - Never claim Blood speeds up React/Spring Boot/MySQL native tests or ship unverified Blood templates/numbers.
+  - Never claim Blood speeds up a stack's own app or database tests or ship unverified Blood templates/numbers.
 - **What the user prefers:**
   - Direct, honest feedback with no sugarcoating and no faking.

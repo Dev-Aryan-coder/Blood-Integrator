@@ -11,6 +11,8 @@
 
 **Claude helpers, same five new prompts:** 6 of 10 with the rules, 4 of 10 without. Claude refused the bad ideas even without the rules, so the rules added much less. This run was less clean, so do not merge it with the Codex numbers. See [Claude helpers](#claude-helpers-less-clean).
 
+**These scores are for the rules as they were in commit `ede28a2`.** The rules were reworded afterwards to cover any tech stack, and that wording has not been tested. "Current rules" below means the `ede28a2` version.
+
 Quote the new-prompt row. The original prompts were used to improve the rules, so that row is flattering.
 
 ## New prompts (held-out check)

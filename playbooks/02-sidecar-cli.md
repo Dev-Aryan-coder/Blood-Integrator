@@ -3,13 +3,13 @@
 **Status:** **Verified** on `blood 0.0.30` (WSL2 Ubuntu 24.04, `2027-01-01`): host callers (`call-sidecar.mjs`, `call_sidecar.py`, `SidecarCaller.java`) are tested, and `templates/sidecar-cli/blood-wordcount/` builds a `119K` Linux binary (`passed=3 failed=0`, output `{"bytes":26,"lines":2,"words":4}`).
 
 ## Use when
-- A benchmark proves an isolated CPU-heavy job is slow in Node/TS, Python, or Java (large CSV/JSON/log parsing, regex scanning, diffing, compression).
-- You want **one** source of truth: the host app calls the compiled Blood binary via subprocess instead of duplicating logic in two languages.
+- A benchmark proves an isolated CPU-heavy job is slow in your current language (large CSV/JSON/log parsing, regex scanning, diffing, compression).
+- You want **one** source of truth: the host app calls the compiled Blood binary via subprocess instead of duplicating logic in two languages. Any language that can start a program can do this; ready-made, tested callers exist for Node.js, Python, and Java only.
 - Subprocess startup cost (typically milliseconds) is tiny compared to the work done per call.
 
 ## Do NOT use when
-- Work takes microseconds per call (process startup will make it **slower** than staying in Node/Python/Java).
-- The task involves auth, JWT/OAuth, TLS, cryptography, payments, or direct MySQL/PostgreSQL business queries.
+- Work takes microseconds per call (process startup will make it **slower** than staying in your own language).
+- The task involves auth, JWT/OAuth, TLS, cryptography, payments, or direct database queries.
 - You cannot build/bundle the binary for your deployment OS (remember: Blood on Windows is experimental in `0.x`).
 
 ## Workflow
