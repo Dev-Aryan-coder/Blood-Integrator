@@ -177,9 +177,11 @@ test('languages are listed by number of files', () => {
 });
 
 test('the report says which languages have ready-made calling code and which do not', () => {
-  const text = formatReport(scanFiles({ 'src/csv_parser.py': 'x', 'src/main.rb': 'x', 'src/core.rs': 'x' }));
+  const text = formatReport(scanFiles({ 'src/csv_parser.py': 'x', 'src/main.ex': 'x', 'src/web.php': 'x', 'src/core.rs': 'x' }));
   assert.match(text, /Python: ready-made/);
-  assert.match(text, /Ruby: no ready-made/);
+  assert.match(text, /Elixir: no ready-made/);
+  assert.match(text, /PHP: ready-made calling code \(UNTESTED\)/);
+  assert.doesNotMatch(text, /Python: .*UNTESTED/);
   assert.match(text, /Rust: .*already compiled/);
 });
 

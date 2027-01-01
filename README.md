@@ -35,7 +35,7 @@ Maybe — design-time model-check candidates (check races/states before coding i
   - app/Services/InventoryReservation.php
 
 How this project could call Blood:
-  - PHP: no ready-made calling code yet; start the Blood program as a subprocess
+  - PHP: ready-made calling code (UNTESTED) in templates/sidecar-cli/call_sidecar.php
   - JavaScript: ready-made calling code in templates/sidecar-cli/call-sidecar.mjs, templates/wasm-kernel/load-wasm.mjs
   Add a working starter to this project: --add sidecar, --add wasm, or --add spec (never overwrites a file)
 
@@ -52,7 +52,7 @@ Do NOT use Blood here (security / auth / payments):
 | **Scan and advice** | More than 30 languages by file extension, from JavaScript, Python, Java, and Go to PHP, Ruby, C#, C++, Swift, Kotlin, Dart, Elixir, and Lua. Works even when there is no manifest file. |
 | **Framework names** | The common ones, such as React, Angular, Vue, React Native, Electron, Spring Boot, Android, Django, Laravel, Rails, ASP.NET, Flutter, Phoenix, and Unity. An unknown framework is not named, but its code is still checked. |
 | **Databases** | MySQL, PostgreSQL, SQLite, SQL Server, Oracle, MongoDB, Redis, Cassandra, Elasticsearch, DynamoDB, ClickHouse, Firestore, and Supabase |
-| **Ready-made code to call Blood** | **JavaScript/TypeScript, Python, and Java only.** Any other language that can start a program can still call a Blood command-line tool, but you write that part yourself for now. |
+| **Ready-made code to call Blood** | **Tested:** JavaScript/TypeScript, Python, Java, and C#. **Written but never run (`UNTESTED`):** Go, Rust, PHP, and Ruby. Any other language that can start a program can still call a Blood command-line tool, but you write that part yourself. |
 
 ---
 
@@ -65,7 +65,7 @@ node bin/bloody-code.cjs --add sidecar /path/to/your-project
 
 | Starter | What you get in `blood/<name>/` | Use it for |
 | --- | --- | --- |
-| `sidecar` | A small Blood program, plus tested code to call it from JavaScript/TypeScript, Python, or Java (only the languages your project uses) | Slow parsing, scanning, or counting of big files |
+| `sidecar` | A small Blood program, plus code to call it from the languages your project uses: JavaScript/TypeScript, Python, Java, C#, Go, Rust, PHP, or Ruby | Slow parsing, scanning, or counting of big files |
 | `wasm` | A Blood function compiled to WebAssembly, plus a Node.js loader | Small, heavy functions inside Node.js |
 | `spec` | A throwaway model that tries every order of events | Finding races in bookings, stock, or retries before you code them |
 
@@ -73,7 +73,8 @@ Each starter is a working sample with its own README: build it, try it, then rep
 
 - **Your files are safe:** everything goes into `blood/<name>/`. If a different file is already in the way, nothing at all is written. To undo it, delete the folder.
 - **You need Blood and Clang to build it** (plus `wasm-ld` for `wasm`). Bloody Code never installs them for you.
-- **Other languages** (PHP, Ruby, C#, Go, Rust, and so on) get the Blood program and written instructions, but no ready-made calling code yet.
+- **Go, Rust, PHP, and Ruby calling code is `UNTESTED`:** it was written without running it, and the files say so. Try it before you rely on it.
+- **Other languages** (Kotlin, Swift, Elixir, and so on) get the Blood program and written instructions, but no ready-made calling code.
 
 ---
 
@@ -109,7 +110,7 @@ Requires Node.js `>= 18`. Zero runtime dependencies, zero network calls, zero te
 git clone https://github.com/Dev-Aryan-coder/Blood-Integrator.git
 cd Blood-Integrator
 
-# 1. Run tests (106 built-in node:test checks)
+# 1. Run tests (116 built-in node:test checks; a language is skipped if its tools are missing)
 npm test
 
 # 2. Scan any project read-only
@@ -143,12 +144,12 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 | `bin/bloody-code.cjs`, `lib/` | Read-only scanner, honest report formatter, starter command (`--add`), non-destructive multi-agent installer |
 | `rules/bloody-code-core.md` | Short decision gate linking to upstream `anomalyco/blood` `skills/blood/SKILL.md` |
 | `playbooks/` | Design-time race spec, sidecar CLI, Wasm kernel, native-stack test-speed guide |
-| `templates/sidecar-cli/` | Verified `blood-wordcount` Blood CLI + tested Node.js, Python, and Java 17 callers (no shell, timeouts, bounded reads) |
+| `templates/sidecar-cli/` | Verified `blood-wordcount` Blood CLI + tested Node.js, Python, Java 17, and C# callers, and `UNTESTED` Go, Rust, PHP, and Ruby callers (no shell, timeouts, bounded reads) |
 | `templates/wasm-kernel/` | Verified `blood-checksum` (`4.2 KB`, zero host imports) + tested Node.js loader |
 | `templates/design-time-spec/` | Verified `blood-booking-spec` (proves check-then-book race vs atomic fix) |
 | `bench/` | Reproducible WSL2 + Node.js benchmark scripts and real measured results |
 | `evals/` | 10 agent evaluation prompts (5 held out), strict pass/fail rubric, and [results](evals/RESULTS.md) |
-| `tests/` | 106 unit/integration tests, including 22 sample stacks, across Node, Python, Java, and WebAssembly |
+| `tests/` | 116 unit/integration tests, including 22 sample stacks and one shared set of checks for all eight calling languages |
 
 ---
 
@@ -156,7 +157,8 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 - **Agent evals are small:** Only Codex was tested cleanly (2 tries per prompt): on five new prompts, 7 of 10 strict passes with the rules and 5 of 10 without. Answers that broke a hard safety rule: 0 of 20 with the rules, 4 of 20 without. With the rules, the agent also read the project's own code less often. A less clean run with Claude helpers gave 6 of 10 with the rules and 4 of 10 without; Claude refused the bad ideas even without the rules. See [evals/RESULTS.md](evals/RESULTS.md). OpenCode, Claude Code, Cursor, and Antigravity are untested.
 - **The rules changed after the evals:** They were reworded to cover any stack, and the scores above are for the version before that. The new wording has not been tested on an agent.
 - **Any stack, tested unevenly:** Each of the 22 sample stacks is a tiny made-up project. Real code was checked for Java, TypeScript, Python, Rust, Perl, C++, Angular, and Django, but not for mobile, PHP, Ruby, C#, or Elixir.
-- **Starters were built on one system:** All three were added to a sample project, built with Blood `0.0.30` in WSL2, and run. The JavaScript and Java examples were run from Windows against the Linux program. macOS and native Windows builds are untested.
+- **Four callers have never run:** Go, Rust, PHP, and Ruby were not installed on the development machine. Their shared checks in `tests/callers.test.cjs` run by themselves on any machine that has the tools.
+- **Starters were built on one system:** All three were added to a sample project, built with Blood `0.0.30` in WSL2, and run. The JavaScript, Java, and C# examples were run from Windows against the Linux program. macOS and native Windows builds are untested.
 - **Names only:** The scanner judges source files by file and folder name, not by reading the code. Login code in a file called `helpers.js` will not be flagged, so review candidates yourself.
 - **Demo GIF:** Not recorded yet.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.

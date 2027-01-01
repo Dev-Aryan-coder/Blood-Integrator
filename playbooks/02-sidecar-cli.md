@@ -4,7 +4,7 @@
 
 ## Use when
 - A benchmark proves an isolated CPU-heavy job is slow in your current language (large CSV/JSON/log parsing, regex scanning, diffing, compression).
-- You want **one** source of truth: the host app calls the compiled Blood binary via subprocess instead of duplicating logic in two languages. Any language that can start a program can do this; ready-made, tested callers exist for Node.js, Python, and Java only.
+- You want **one** source of truth: the host app calls the compiled Blood binary via subprocess instead of duplicating logic in two languages. Any language that can start a program can do this; ready-made callers exist for Node.js, Python, Java, and C# (tested) and for Go, Rust, PHP, and Ruby (`UNTESTED`).
 - Subprocess startup cost (typically milliseconds) is tiny compared to the work done per call.
 
 ## Do NOT use when

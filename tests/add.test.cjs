@@ -61,7 +61,12 @@ test('sidecar: adds the Blood program plus calling code only for the languages i
     [{ 'app/main.py': 'x' }, ['call_sidecar.py', 'try_sidecar.py']],
     [{ 'src/App.java': 'x' }, ['SidecarCaller.java']],
     [{ 'a.js': 'x', 'b.py': 'x', 'C.java': 'x' }, ['SidecarCaller.java', 'call-sidecar.mjs', 'call_sidecar.py', 'try-sidecar.mjs', 'try_sidecar.py']],
-    [{ 'index.php': 'x' }, []],
+    [{ 'App.cs': 'x' }, ['SidecarCaller.cs']],
+    [{ 'main.go': 'x' }, ['call_sidecar.go', 'call_sidecar_test.go']],
+    [{ 'src/main.rs': 'x' }, ['call_sidecar.rs', 'try_sidecar.rs']],
+    [{ 'index.php': 'x' }, ['call_sidecar.php', 'try_sidecar.php']],
+    [{ 'app.rb': 'x' }, ['call_sidecar.rb', 'try_sidecar.rb']],
+    [{ 'app.ex': 'x' }, []],
   ];
   for (const [files, callers] of cases) {
     withProject(files, (dir) => {
@@ -201,9 +206,12 @@ test('the added README matches the project and has no dead links or unfilled par
   const js = read({ 'a.js': 'x' }, 'sidecar');
   assert.match(js, /try-sidecar\.mjs/);
   assert.doesNotMatch(js, /try_sidecar\.py|SidecarCaller/);
-  const php = read({ 'a.php': 'x' }, 'sidecar');
-  assert.match(php, /no ready-made calling code for PHP/i);
-  assert.match(php, /timeout/i);
+  const elixir = read({ 'a.ex': 'x' }, 'sidecar');
+  assert.match(elixir, /no ready-made calling code for Elixir/i);
+  assert.match(elixir, /timeout/i);
+  assert.match(read({ 'a.php': 'x' }, 'sidecar'), /UNTESTED/);
+  assert.doesNotMatch(js, /UNTESTED/);
+  assert.doesNotMatch(read({ 'a.cs': 'x' }, 'sidecar'), /UNTESTED|TrySidecar/);
   for (const starter of Object.keys(STARTERS)) assert.match(read({ 'a.js': 'x' }, starter), /measure|throwaway/i);
 });
 

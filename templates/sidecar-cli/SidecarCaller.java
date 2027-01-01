@@ -42,8 +42,8 @@ public final class SidecarCaller {
         ByteArrayOutputStream stderr = new ByteArrayOutputStream();
 
         // Start readers before writing stdin so large bidirectional payloads cannot deadlock.
-        Thread outReader = new Thread(() -> readBounded(process.getInputStream(), stdout, maxBytes + 1));
-        Thread errReader = new Thread(() -> readBounded(process.getErrorStream(), stderr, maxBytes));
+        Thread outReader = new Thread(() -> readBounded(process.getInputStream(), stdout, maxBytes + 1, process::destroyForcibly));
+        Thread errReader = new Thread(() -> readBounded(process.getErrorStream(), stderr, maxBytes, null));
         outReader.setDaemon(true);
         errReader.setDaemon(true);
         outReader.start();
@@ -91,7 +91,7 @@ public final class SidecarCaller {
         return stdout.toString(StandardCharsets.UTF_8);
     }
 
-    private static void readBounded(InputStream in, ByteArrayOutputStream out, int limit) {
+    private static void readBounded(InputStream in, ByteArrayOutputStream out, int limit, Runnable onLimit) {
         byte[] buf = new byte[4096];
         int total = 0;
         try {
@@ -102,6 +102,8 @@ public final class SidecarCaller {
                     int toWrite = Math.min(n, remaining);
                     out.write(buf, 0, toWrite);
                     total += toWrite;
+                    // Stop endless output right away instead of reading it until the timeout.
+                    if (total == limit && onLimit != null) onLimit.run();
                 }
             }
         } catch (IOException ignored) {
