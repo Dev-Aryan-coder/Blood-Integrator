@@ -3,7 +3,7 @@
 ## Goal
 Build **Bloody Code**, an open-source, zero-dependency CLI scanner and multi-agent rule pack that helps developers using AI coding agents (OpenCode, Antigravity, Claude Code, Cursor, Codex) decide **where Blood genuinely fits** in existing projects (JS/TS, React, Python, Java/Spring Boot, SQL), scaffold safe single-source-of-truth helpers, and **refuse** bad Blood fits.
 
-Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (uncommitted local repo; default product name: **Bloody Code**).
+Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (first pushed `2027-01-01`; default product name: **Bloody Code**).
 
 > **Naming note:** Product is **Bloody Code**, repo is **Blood-Integrator**. Decide before Phase 6 whether to rename the GitHub repo to `bloody-code` so the URL, README title, and CLI command match.
 
@@ -24,7 +24,7 @@ Repo: `https://github.com/Dev-Aryan-coder/Blood-Integrator.git` (uncommitted loc
 | R5 | Installed rules point agents to `anomalyco/blood`'s upstream `skills/blood/SKILL.md` and record the tested Blood version (`v0.0.30` baseline). | 2 | done |
 | R6 | Playbooks + starters for: (a) design-time race/state spec, (b) sidecar CLI + JS/TS, Python, Java (`ProcessBuilder`) callers, (c) Wasm starter + Node caller, (d) native-stack test-speed fallback (no Blood). | 3 | done |
 | R7 | Reproducible benchmark suite measuring baseline JS/Python/Java vs Blood on 2 real hot-path tasks **and** 1 case where the native stack wins. | 4 | done (JS + Python; Java not benchmarked) |
-| R8 | Agent evaluation pack with 5 real prompts (good fit, React/Spring Boot/MySQL refusal, crypto/auth refusal, race-condition check, missing toolchain). | 5 | partial (prompts ready; live agent runs not done yet) |
+| R8 | Agent evaluation pack with 5 real prompts (good fit, React/Spring Boot/MySQL refusal, crypto/auth refusal, race-condition check, missing toolchain). | 5 | done on Codex (7 of 10 strict passes, `evals/RESULTS.md`); other agents untested |
 | R9 | Clear 5-second README with demo clip/screenshot of `--check`, honest benchmark table, MIT license, and `CHANGELOG.md`. | 6 | partial (README + CHANGELOG done; demo GIF pending) |
 | N1 | Never claim Blood runs or speeds up React, Spring Boot, MySQL, or PostgreSQL native tests. | 1, 2, 3, 6 | done (enforced in 1–3; check again in 6) |
 | N2 | Never duplicate Blood's full syntax/std docs inside this repo (avoid stale copies). | 2, 3 | done |
@@ -160,7 +160,7 @@ Verified on the development machine (`2027-01-01`):
   - [x] Test on a real open-source sample repo (`Antigravity-Skill-Kit`, 179 files) and record gaps.
 - Done when:
   - [x] All tests pass (`56 passed, 0 failed`). The first review (35 tests) missed five scanner and installer bugs, which are now fixed and tested.
-  - [ ] Live eval runs recorded against at least 1 coding agent with real transcripts (not yet run — requires manual fresh-chat runs in OpenCode/Claude Code/Cursor/Codex).
+  - [x] Live eval runs recorded against at least 1 coding agent (Codex, 30 chats, all final answers saved in `evals/results/`).
 - Result: _Mostly done `2027-01-01`. `npm test`: **35 passed, 0 failed** (after fixing Python streaming stdout buffering, `NaN`/`Inf`/`bool` validation, `.bak` symlink overwrite, empty `--agent` fallback, and Java `Integer.MAX_VALUE` overflow). A second review the same day fixed missed security file names, missed Java class names, silently skipped deep folders, changed line endings, and damaged non-UTF-8 files: **56 passed, 0 failed**._
 
 ### Phase 6: README, demo, and public launch
@@ -174,4 +174,4 @@ Verified on the development machine (`2027-01-01`):
   - [ ] Ask user before `git commit`, `git push`, tag `v0.1.0`, or publishing launch posts (`Show HN`, Reddit, X).
 - Done when:
   - [ ] Fresh clone test passes; user approves commit/push/launch copy.
-- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** demo GIF, repo rename decision, live Phase 5 agent evals, and user approval for `git commit` / `git push`._
+- Result: _Prep done `2027-01-01`. `README.md` and `CHANGELOG.md` written, then corrected after benchmark reruns; `npm test`: **56 passed, 0 failed**. Caught `__pycache__/call_sidecar.cpython-314.pyc` leaking into `npm pack --dry-run` after Python tests — added `PYTHONDONTWRITEBYTECODE=1` to Python test spawns and removed the `.pyc` directory. **Still open:** demo GIF, repo rename decision, and launch. First commit pushed and Codex evals done `2027-01-01`._

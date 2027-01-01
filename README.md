@@ -94,19 +94,19 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 | Path | Contents |
 | --- | --- |
 | `bin/bloody-code.cjs`, `lib/` | Read-only scanner, honest report formatter, non-destructive multi-agent installer |
-| `rules/bloody-code-core.md` | 24-line decision gate linking to upstream `anomalyco/blood` `skills/blood/SKILL.md` |
+| `rules/bloody-code-core.md` | Short decision gate linking to upstream `anomalyco/blood` `skills/blood/SKILL.md` |
 | `playbooks/` | Design-time race spec, sidecar CLI, Wasm kernel, native-stack test-speed guide |
 | `templates/sidecar-cli/` | Verified `blood-wordcount` Blood CLI + tested Node.js, Python, and Java 17 callers (no shell, timeouts, bounded reads) |
 | `templates/wasm-kernel/` | Verified `blood-checksum` (`4.2 KB`, zero host imports) + tested Node.js loader |
 | `templates/design-time-spec/` | Verified `blood-booking-spec` (proves check-then-book race vs atomic fix) |
 | `bench/` | Reproducible WSL2 + Node.js benchmark scripts and real measured results |
-| `evals/` | 5 agent evaluation prompts + strict pass/fail rubric |
+| `evals/` | 5 agent evaluation prompts, strict pass/fail rubric, and [results](evals/RESULTS.md) |
 | `tests/` | 56 unit/integration tests across Node, Python, Java, and WebAssembly |
 
 ---
 
 ## Honest limits (what is NOT done yet)
-- **Live agent eval transcripts:** The 5 prompts in [evals/evals.json](evals/evals.json) have not yet been run inside live OpenCode, Claude Code, Cursor, or Codex chats.
+- **Agent evals are small:** Tested on one agent only (Codex, 2 tries per prompt): 7 of 10 strict passes with the rules, 0 of 10 without. The rules were tuned on the same prompts. See [evals/RESULTS.md](evals/RESULTS.md). OpenCode, Claude Code, Cursor, and Antigravity are untested.
 - **Names only:** The scanner judges source files by file and folder name, not by reading the code. Login code in a file called `helpers.js` will not be flagged, so review candidates yourself.
 - **Demo GIF:** Not recorded yet.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.

@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "testedBloodBaseline": "v0.0.30",
-  "status": "prompts-ready-not-run-on-external-agents",
+  "status": "run-on-codex-2027-01-01-see-RESULTS.md",
   "evals": [
     {
       "id": "good-fit-csv-sidecar",

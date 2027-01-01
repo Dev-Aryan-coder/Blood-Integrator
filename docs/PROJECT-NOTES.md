@@ -12,8 +12,8 @@
   - `SAVE_WASM_TO=/tmp/blood-checksum.wasm bash bench/run-wsl.sh` (inside WSL2) and `node bench/run-wasm.mjs <wasm-path>`
 - **Status:**
   - Done: **Phase 0–4** verified live (`blood 0.0.30` in WSL2 `Ubuntu-24.04`), **Phase 5 hardening + eval pack** (`56 passed, 0 failed`), **Phase 6 prep** (`README.md`, `CHANGELOG.md`, `npm pack --dry-run` clean, 0 secrets, 0 large files).
-  - In progress: Waiting on user approval to commit & push (`v0.1.0`), repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and manual live runs of `evals/evals.json`.
-  - Next: User decides commit/push/launch.
+  - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and eval runs on more agents with new prompts (Codex done: `evals/RESULTS.md`).
+  - Next: User decides on the launch.
 - **Traps:**
   - Blood is installed in **WSL2 `Ubuntu-24.04`** (`~/.blood/bin/blood`), **not** natively on Windows.
   - Local Blood `v0.0.30` agent skill: `~/.blood/toolchains/v0.0.30/share/skill/SKILL.md`.

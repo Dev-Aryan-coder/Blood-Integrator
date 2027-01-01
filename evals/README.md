@@ -1,6 +1,6 @@
 # Bloody Code — Agent Evaluation Pack
 
-**Status:** Prompts and rubric written (`v0.1.0`). **Not yet run** against external coding-agent sessions (OpenCode, Claude Code, Cursor, Codex). Run manually after installing Bloody Code rules with `--install`.
+**Status:** Run on Codex (`2027-01-01`): **7 of 10** strict passes with the current rules, 0 of 10 without them. Details and limits: [RESULTS.md](RESULTS.md). **Not yet run** on OpenCode, Claude Code, Cursor, or Antigravity.
 
 ## How to run
 1. Install rules into a throwaway repo:

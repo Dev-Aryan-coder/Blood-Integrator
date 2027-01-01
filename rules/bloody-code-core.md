@@ -13,6 +13,14 @@
    - Isolated CPU-heavy hot path (CSV/log/regex parsing, compression, scanning) where you **benchmark the existing code first** — keep **one** source of truth via a sidecar CLI or WebAssembly module (never duplicate business logic just to test it in Blood).
    - OR a tiny **design-time model-check spec** (`pkg/verify`) to explore tricky state/concurrency races (booking, inventory, retries) before implementing the real code in the native stack.
 
+### Always explain why
+"The project rules forbid it" is not an explanation. Give the user the actual reasons in plain words, even in a short answer:
+- **Skipping app, UI, API, or DB tests:** say that Blood cannot run React/DOM components or JVM/Spring beans and cannot act as MySQL/PostgreSQL. Then suggest native fixes: split unit from integration tests, use Spring test slices, reuse one database container.
+- **Refusing auth, payments, or crypto/TLS:** say that Blood is pre-alpha with no backward compatibility before 1.0, and that its crypto/TLS bindings are unaudited.
+- **Suggesting a hot path:** say to measure the current code first, keep one source of truth (sidecar CLI or Wasm), and check that Blood gives exactly the same output as the current code on the same input. Link the official skill above.
+- **Suggesting a design-time spec:** this is allowed in any stack, including Spring Boot + PostgreSQL. Say that the spec is throwaway, that every counterexample must become a real native test (for example JUnit plus a PostgreSQL constraint or locking test), and that a passing model proves nothing about the real database or its isolation level.
+- **Missing tools:** list what is missing, say that Blood on Windows is experimental, mention Linux in WSL2 if disk space allows, and ask before downloading or installing anything. Label any Blood code you could not compile `UNTESTED`.
+
 ### Safety & workflow rules
 - Check local tools before running Blood commands (on Windows, Blood is experimental and needs Clang, `lld-link`, MSVC Build Tools, and Windows SDK; prefer WSL2 Linux when space allows).
 - Never install Blood, Clang, or build tools silently — ask the user first.

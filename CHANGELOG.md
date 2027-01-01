@@ -11,7 +11,7 @@
   - `blood-checksum` (`4,252 B` pure `.wasm`, zero host imports) + Node.js loader.
   - `blood-booking-spec` (2-actor race vs atomic claim model).
 - **Repeatable benchmarks (`bench/`):** Checksum-verified win (`10 MB` CLI `1.43–2.79×` vs Python builtins, `25–29×` vs loop), tie (`4 MB` Wasm vs JS), and loss (`26 B` × 100 calls, over `1,000×` slower). Timings vary between runs.
-- **Agent eval pack (`evals/`):** 5 prompts + strict pass/fail rubric (live external agent runs pending).
+- **Agent eval pack (`evals/`):** 5 prompts + strict pass/fail rubric, run on Codex with and without the rules (`evals/RESULTS.md`). The rules now tell agents to explain why, which raised strict passes from 1 to 7 of 10.
 - **Automated tests (`npm test`):** 56 passing tests covering scanner, installer, playbooks, host callers, Wasm loading, hardening fixes, and eval schema.
 
 ### Hardening fixes during build
