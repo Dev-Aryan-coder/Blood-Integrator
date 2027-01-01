@@ -17,6 +17,7 @@
   - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`) and eval runs on more agents (Codex done, Claude helpers done but less clean, Claude Code itself not done: `evals/RESULTS.md`). Known rule gaps from the new prompts: explain that two copies drift apart, and read the user's code before answering. After changing the rules, write new prompts; do not reuse `evals/holdout.json` as a fair check.
   - `--add` is done (`lib/add.cjs`; starter READMEs come from `templates/*/STARTER.md`). Callers for Go, Rust, PHP, and Ruby are written but have never run. To clear a label: run `tests/callers.test.cjs` where the tool is installed, then remove the language from `UNTESTED_CALLERS` in `lib/stacks.cjs` and the note in its files (a test keeps the two in step). The rules were reworded for any stack after the evals, so they need a new test.
 - **Traps:**
+  - Blood's crypto: the `v0.0.30` release notes say crypto, TLS, and their bindings are unaudited. Only the AWS-LC library underneath `crypto.awslc` is audited. Recheck this when Blood releases a new version.
   - .NET compiles every `.cs` file under a project by itself. Never add a C# sample with its own `Main`, and keep `#if NETCOREAPP` around the caller, or `--add` breaks the user's build.
   - Bare `*` arguments are expanded by `java.exe` and `ruby.exe` on Windows before the program sees them. That is not a bug in our callers.
   - `--add` is all or nothing: one conflicting file means nothing is written. Do not change it to add "the files that fit", because that leaves a broken half starter.

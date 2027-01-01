@@ -11,7 +11,7 @@ Added by [Bloody Code](https://github.com/Dev-Aryan-coder/Blood-Integrator). Not
 - This starter was tested with Blood `0.0.30` on Linux (WSL2). Blood on Windows is experimental.
 
 ## 1. Build it
-You need Blood and Clang. Run these in Linux, macOS, or WSL:
+You need [Blood](https://github.com/anomalyco/blood#get-started) and Clang. Run these in Linux, macOS, or WSL:
 
 ```sh
 cd blood-wordcount

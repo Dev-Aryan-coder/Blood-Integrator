@@ -182,7 +182,8 @@ Verified on the development machine (`2027-01-01`):
   - [x] Rewrite the README, rules, and plan around adding Blood to any project.
   - [x] Build `--add sidecar|wasm|spec [path]` with `--dry-run`, never overwriting a file.
   - [x] Add calling code for Go, Rust, PHP, Ruby, and C#.
-  - [ ] Run the Go, Rust, PHP, and Ruby checks on a machine that has those tools, then remove their `UNTESTED` labels.
+  - [x] Test a fresh clone from GitHub and every README step.
+  - [ ] Run the Go, Rust, PHP, and Ruby checks on a machine that has those tools (`.github/workflows/test.yml` does this on GitHub), then remove their `UNTESTED` labels.
   - [ ] Test the reworded rules on an agent with new prompts.
 - Done when:
   - [x] All tests pass (`162 passed, 0 failed, 4 skipped` because Go, Rust, PHP, and Ruby are not installed here).

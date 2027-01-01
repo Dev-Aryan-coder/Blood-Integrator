@@ -18,6 +18,18 @@ It also installs short rules so AI coding agents (Claude Code, Codex, Cursor, Op
 
 > **Pre-alpha notice:** Blood (`v0.0.30` tested baseline, `2027-01-01`) has no backward compatibility before 1.0, experimental Windows support, and unaudited crypto/TLS bindings. Bloody Code links to Blood's live official [`skills/blood/SKILL.md`](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) instead of copying stale syntax.
 
+## Try it in one minute
+
+You only need [Node.js](https://nodejs.org/) 18 or newer and Git. This scans a small sample backend that is included, with three planted race bugs:
+
+```bash
+git clone https://github.com/Dev-Aryan-coder/Blood-Integrator.git
+cd Blood-Integrator
+node bin/bloody-code.cjs --check tests/backends/live/node
+```
+
+Then point `--check` at your own project. It only reads files and never changes them.
+
 ---
 
 ## See it in 5 seconds
@@ -77,7 +89,8 @@ node bin/bloody-code.cjs --add sidecar /path/to/your-project
 Each starter is a working sample with its own README: build it, try it, then replace the sample with your own logic.
 
 - **Your files are safe:** everything goes into `blood/<name>/`. If a different file is already in the way, nothing at all is written. To undo it, delete the folder.
-- **You need Blood and Clang to build it** (plus `wasm-ld` for `wasm`). Bloody Code never installs them for you.
+- **You need Blood and Clang to build it** (plus `wasm-ld` for `wasm`). Follow [Blood's own install steps](https://github.com/anomalyco/blood#get-started). It supports macOS 15+ on Apple Silicon and Linux. On Windows, use WSL2, because native Windows support is experimental. Bloody Code never installs anything for you.
+- **Scanning needs no Blood at all.** `--check`, `--add`, and `--install` work without it.
 - **Go, Rust, PHP, and Ruby calling code is `UNTESTED`:** it was written without running it, and the files say so. Try it before you rely on it.
 - **Other languages** (Kotlin, Swift, Elixir, and so on) get the Blood program and written instructions, but no ready-made calling code.
 
@@ -88,7 +101,7 @@ Each starter is a working sample with its own README: build it, try it, then rep
 | Verdict | Examples | Rule |
 | --- | --- | --- |
 | **Skip Blood** | The main app, UI, CRUD, and app/API/database tests in any stack (for example React, Laravel, Spring Boot, Flutter, PostgreSQL) | Blood can be called by your app, but it cannot replace your framework or database. Speed up slow tests inside your own stack first ([Playbook 4](playbooks/04-native-test-speed.md)). Never duplicate business logic just to test it in Blood. |
-| **Never in prod** | Auth, login, JWT/OAuth, TLS, crypto, payments/billing, webhooks | Blood's crypto/TLS bindings are unaudited and pre-alpha has breaking changes. |
+| **Never in prod** | Auth, login, JWT/OAuth, TLS, crypto, payments/billing, webhooks | Blood's `v0.0.30` release notes say its crypto, TLS, and their bindings are unaudited and not for production. Its README recommends a wrapper around AWS-LC, an audited library, but the wrapper itself has not been audited. |
 | **Maybe (benchmark first)** | CPU-heavy CSV/log/regex parsing, compression, tiny Wasm kernels, tricky booking/retry state races | Keep **one** source of truth via sidecar CLI or Wasm, or model-check a throwaway spec before writing native code. |
 
 ---

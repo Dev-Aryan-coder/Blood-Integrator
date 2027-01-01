@@ -11,7 +11,7 @@ Added by [Bloody Code](https://github.com/Dev-Aryan-coder/Blood-Integrator). Not
 - This starter was tested with Blood `0.0.30` on Linux (WSL2).
 
 ## 1. Build it
-You need Blood, Clang, and `wasm-ld` (part of LLD). Run these in Linux, macOS, or WSL:
+You need [Blood](https://github.com/anomalyco/blood#get-started), Clang, and `wasm-ld` (part of LLD). Run these in Linux, macOS, or WSL:
 
 ```sh
 mkdir -p bin
