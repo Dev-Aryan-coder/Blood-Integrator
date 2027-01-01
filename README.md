@@ -115,7 +115,7 @@ Requires Node.js `>= 18`. Zero runtime dependencies, zero network calls, zero te
 git clone https://github.com/Dev-Aryan-coder/Blood-Integrator.git
 cd Blood-Integrator
 
-# 1. Run tests (137 built-in node:test checks; a language is skipped if its tools are missing)
+# 1. Run tests (166 built-in node:test checks; a language is skipped if its tools are missing)
 npm test
 
 # 2. Scan any project read-only
@@ -155,7 +155,7 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 | `examples/` | The Blood model from the demo, ready to run |
 | `bench/` | Reproducible WSL2 + Node.js benchmark scripts and real measured results |
 | `evals/` | 10 agent evaluation prompts (5 held out), strict pass/fail rubric, and [results](evals/RESULTS.md) |
-| `tests/` | 137 unit/integration tests, including 22 sample stacks and one shared set of checks for all eight calling languages |
+| `tests/` | 166 unit/integration tests, including 22 sample stacks, 24 small backends in eight languages, two live backends that are hit with two requests at once, and one shared set of checks for all eight calling languages |
 
 ---
 
@@ -166,7 +166,7 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 - **Four callers have never run:** Go, Rust, PHP, and Ruby were not installed on the development machine. Their shared checks in `tests/callers.test.cjs` run by themselves on any machine that has the tools.
 - **Starters were built on one system:** All three were added to a sample project, built with Blood `0.0.30` in WSL2, and run. The JavaScript, Java, and C# examples were run from Windows against the Linux program. macOS and native Windows builds are untested.
 - **Names and text patterns only:** Slow code and security files are found by file and folder name, so login code in a file called `helpers.js` will not be flagged. Possible races are found by text patterns inside functions. Both are hints, not proof: they miss things, and they flag safe code, for example when the database already has a unique rule.
-- **Race finding was checked on real Java only:** It was tuned on real Spring Boot projects. The other eight languages have passed small made-up tests only.
+- **Race finding misses things:** In its one fair test (24 bugs in eight small backends it had never seen), it found 17 and gave 1 false alarm. It was improved afterwards and now finds all 72 bugs in the three test sets, but it was tuned on them. Real projects use styles it does not know. Only its Java findings were checked on many real projects.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.
 - **Windows native Blood:** Experimental in `0.x`; all Blood verification above ran in WSL2 `Ubuntu-24.04`.
 - **Naming:** Product name is **Bloody Code**; repository URL is currently `Blood-Integrator`.

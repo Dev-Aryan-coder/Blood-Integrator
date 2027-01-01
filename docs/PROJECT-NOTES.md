@@ -7,7 +7,7 @@
   - `2027-01-01`: Plain Node.js (`>=18`, `.cjs`, zero runtime deps) + built-in `node --test`, modeled after `Antigravity-Skill-Kit`.
   - `2027-01-01`: Reference upstream `anomalyco/blood` `skills/blood/SKILL.md` instead of copying Blood syntax docs.
 - **How to run and test:**
-  - `npm test` (runs `node --test`, **133 passed, 4 skipped** without Go, Rust, PHP, and Ruby)
+  - `npm test` (runs `node --test`, **162 passed, 4 skipped** without Go, Rust, PHP, and Ruby)
   - `node bin/bloody-code.cjs --check [path] [--json]`
   - `node bin/bloody-code.cjs --add sidecar|wasm|spec [path] [--dry-run] [--json]`
   - `node bin/bloody-code.cjs --install|--update|--remove [path] [--agent auto|all|LIST] [--dry-run] [--json]`
@@ -24,7 +24,7 @@
   - Blood is installed in **WSL2 `Ubuntu-24.04`** (`~/.blood/bin/blood`), **not** natively on Windows.
   - Local Blood `v0.0.30` agent skill: `~/.blood/toolchains/v0.0.30/share/skill/SKILL.md`.
   - PowerShell 5.1 prepends a UTF-8 BOM when piping strings into `wsl -- bash -s` (start piped bash scripts with a blank line or comment).
-  - The scanner finds hot paths and security files by whole words in names (`pathTerms` and the `*_TERMS` lists in `lib/scan.cjs`), not regexes. Races are found by `lib/races.cjs`: after any change there, rerun it on real projects and read what it flags. Keep words specific: a bare `index` would flag every `index.js`. Names that mean something else go in `UNRELATED_PAIRS` (such as `zip` + `code`).
+  - The scanner finds hot paths and security files by whole words in names (`pathTerms` and the `*_TERMS` lists in `lib/scan.cjs`), not regexes. Races are found by `lib/races.cjs`: after any change there, rerun it on real projects and read what it flags. `tests/backends/` holds 24 small backends. All three sets have been used for tuning, so write new ones for a fair score; the only fair score so far is 17 of 24. Keep words specific: a bare `index` would flag every `index.js`. Names that mean something else go in `UNRELATED_PAIRS` (such as `zip` + `code`).
   - The installer must edit the original text, never a newline-normalized copy, and must skip files that are not UTF-8 (`readUtf8OrNull` in `lib/install.cjs`).
   - Benchmark timings swing a lot on this laptop. JS vs Blood Wasm is a **tie**; never present it as a win. `bench/run-wasm.mjs` times JS first without alternating, which favours Blood.
   - On Windows, passing inner double-quoted scripts like `node -e "... \"x\" ..."` through Java `ProcessBuilder` strips quotes; prefer file paths or stdin for sidecars.
