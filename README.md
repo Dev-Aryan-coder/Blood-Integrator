@@ -8,6 +8,8 @@ Bloody Code is a zero-dependency Node.js CLI that looks at a working project (we
 2. **How would this project call it?** As a small command-line program, or as Wasm.
 3. **Where must it stay out?** Logins, payments, crypto, the main app, and its UI and database tests.
 
+Then it **adds a working Blood starter to your project** with one command, without overwriting any of your files.
+
 It also installs short rules so AI coding agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) follow the same advice.
 
 > **Pre-alpha notice:** Blood (`v0.0.30` tested baseline, `2027-01-01`) has no backward compatibility before 1.0, experimental Windows support, and unaudited crypto/TLS bindings. Bloody Code links to Blood's live official [`skills/blood/SKILL.md`](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) instead of copying stale syntax.
@@ -35,6 +37,7 @@ Maybe — design-time model-check candidates (check races/states before coding i
 How this project could call Blood:
   - PHP: no ready-made calling code yet; start the Blood program as a subprocess
   - JavaScript: ready-made calling code in templates/sidecar-cli/call-sidecar.mjs, templates/wasm-kernel/load-wasm.mjs
+  Add a working starter to this project: --add sidecar, --add wasm, or --add spec (never overwrites a file)
 
 Do NOT use Blood here (security / auth / payments):
   - app/Http/Controllers/LoginController.php
@@ -51,7 +54,26 @@ Do NOT use Blood here (security / auth / payments):
 | **Databases** | MySQL, PostgreSQL, SQLite, SQL Server, Oracle, MongoDB, Redis, Cassandra, Elasticsearch, DynamoDB, ClickHouse, Firestore, and Supabase |
 | **Ready-made code to call Blood** | **JavaScript/TypeScript, Python, and Java only.** Any other language that can start a program can still call a Blood command-line tool, but you write that part yourself for now. |
 
-Not built yet: a command that adds a working Blood starter to your project for you. Today you copy it from [`templates/`](templates/).
+---
+
+## Add Blood to your project
+
+```bash
+node bin/bloody-code.cjs --add sidecar /path/to/your-project --dry-run   # preview
+node bin/bloody-code.cjs --add sidecar /path/to/your-project
+```
+
+| Starter | What you get in `blood/<name>/` | Use it for |
+| --- | --- | --- |
+| `sidecar` | A small Blood program, plus tested code to call it from JavaScript/TypeScript, Python, or Java (only the languages your project uses) | Slow parsing, scanning, or counting of big files |
+| `wasm` | A Blood function compiled to WebAssembly, plus a Node.js loader | Small, heavy functions inside Node.js |
+| `spec` | A throwaway model that tries every order of events | Finding races in bookings, stock, or retries before you code them |
+
+Each starter is a working sample with its own README: build it, try it, then replace the sample with your own logic.
+
+- **Your files are safe:** everything goes into `blood/<name>/`. If a different file is already in the way, nothing at all is written. To undo it, delete the folder.
+- **You need Blood and Clang to build it** (plus `wasm-ld` for `wasm`). Bloody Code never installs them for you.
+- **Other languages** (PHP, Ruby, C#, Go, Rust, and so on) get the Blood program and written instructions, but no ready-made calling code yet.
 
 ---
 
@@ -87,19 +109,22 @@ Requires Node.js `>= 18`. Zero runtime dependencies, zero network calls, zero te
 git clone https://github.com/Dev-Aryan-coder/Blood-Integrator.git
 cd Blood-Integrator
 
-# 1. Run tests (91 built-in node:test checks)
+# 1. Run tests (106 built-in node:test checks)
 npm test
 
 # 2. Scan any project read-only
 node bin/bloody-code.cjs --check /path/to/your-project
 node bin/bloody-code.cjs --check /path/to/your-project --json
 
-# 3. Preview, then install thin rules non-destructively
+# 3. Add a working Blood starter: sidecar, wasm, or spec
+node bin/bloody-code.cjs --add sidecar /path/to/your-project
+
+# 4. Preview, then install thin rules non-destructively
 node bin/bloody-code.cjs --install /path/to/your-project --dry-run
 node bin/bloody-code.cjs --install /path/to/your-project
 # Target specific agents: --agent auto|all|agents,claude,antigravity,cursor,opencode
 
-# 4. Update or remove only Bloody Code-managed blocks/files
+# 5. Update or remove only Bloody Code-managed blocks/files
 node bin/bloody-code.cjs --update /path/to/your-project
 node bin/bloody-code.cjs --remove /path/to/your-project
 ```
@@ -115,7 +140,7 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 
 | Path | Contents |
 | --- | --- |
-| `bin/bloody-code.cjs`, `lib/` | Read-only scanner, honest report formatter, non-destructive multi-agent installer |
+| `bin/bloody-code.cjs`, `lib/` | Read-only scanner, honest report formatter, starter command (`--add`), non-destructive multi-agent installer |
 | `rules/bloody-code-core.md` | Short decision gate linking to upstream `anomalyco/blood` `skills/blood/SKILL.md` |
 | `playbooks/` | Design-time race spec, sidecar CLI, Wasm kernel, native-stack test-speed guide |
 | `templates/sidecar-cli/` | Verified `blood-wordcount` Blood CLI + tested Node.js, Python, and Java 17 callers (no shell, timeouts, bounded reads) |
@@ -123,7 +148,7 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 | `templates/design-time-spec/` | Verified `blood-booking-spec` (proves check-then-book race vs atomic fix) |
 | `bench/` | Reproducible WSL2 + Node.js benchmark scripts and real measured results |
 | `evals/` | 10 agent evaluation prompts (5 held out), strict pass/fail rubric, and [results](evals/RESULTS.md) |
-| `tests/` | 91 unit/integration tests, including 22 sample stacks, across Node, Python, Java, and WebAssembly |
+| `tests/` | 106 unit/integration tests, including 22 sample stacks, across Node, Python, Java, and WebAssembly |
 
 ---
 
@@ -131,6 +156,7 @@ node bin/bloody-code.cjs --remove /path/to/your-project
 - **Agent evals are small:** Only Codex was tested cleanly (2 tries per prompt): on five new prompts, 7 of 10 strict passes with the rules and 5 of 10 without. Answers that broke a hard safety rule: 0 of 20 with the rules, 4 of 20 without. With the rules, the agent also read the project's own code less often. A less clean run with Claude helpers gave 6 of 10 with the rules and 4 of 10 without; Claude refused the bad ideas even without the rules. See [evals/RESULTS.md](evals/RESULTS.md). OpenCode, Claude Code, Cursor, and Antigravity are untested.
 - **The rules changed after the evals:** They were reworded to cover any stack, and the scores above are for the version before that. The new wording has not been tested on an agent.
 - **Any stack, tested unevenly:** Each of the 22 sample stacks is a tiny made-up project. Real code was checked for Java, TypeScript, Python, Rust, Perl, C++, Angular, and Django, but not for mobile, PHP, Ruby, C#, or Elixir.
+- **Starters were built on one system:** All three were added to a sample project, built with Blood `0.0.30` in WSL2, and run. The JavaScript and Java examples were run from Windows against the Linux program. macOS and native Windows builds are untested.
 - **Names only:** The scanner judges source files by file and folder name, not by reading the code. Login code in a file called `helpers.js` will not be flagged, so review candidates yourself.
 - **Demo GIF:** Not recorded yet.
 - **Missing benchmarks:** Java was not run (it is installed on the Windows host, not inside WSL2), and the 10 MB wordcount has no fair Node.js comparison yet.

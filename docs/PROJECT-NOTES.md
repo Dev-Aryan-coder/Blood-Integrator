@@ -7,15 +7,18 @@
   - `2027-01-01`: Plain Node.js (`>=18`, `.cjs`, zero runtime deps) + built-in `node --test`, modeled after `Antigravity-Skill-Kit`.
   - `2027-01-01`: Reference upstream `anomalyco/blood` `skills/blood/SKILL.md` instead of copying Blood syntax docs.
 - **How to run and test:**
-  - `npm test` (runs `node --test`, **91 passed**)
+  - `npm test` (runs `node --test`, **106 passed**)
   - `node bin/bloody-code.cjs --check [path] [--json]`
+  - `node bin/bloody-code.cjs --add sidecar|wasm|spec [path] [--dry-run] [--json]`
   - `node bin/bloody-code.cjs --install|--update|--remove [path] [--agent auto|all|LIST] [--dry-run] [--json]`
   - `SAVE_WASM_TO=/tmp/blood-checksum.wasm bash bench/run-wsl.sh` (inside WSL2) and `node bench/run-wasm.mjs <wasm-path>`
 - **Status:**
   - Done: **Phase 0–4** verified live (`blood 0.0.30` in WSL2 `Ubuntu-24.04`), **Phase 5 hardening + eval pack** (`56 passed, 0 failed`), **Phase 6 prep** (`README.md`, `CHANGELOG.md`, `npm pack --dry-run` clean, 0 secrets, 0 large files).
   - In progress: Repo rename decision (`Blood-Integrator` vs `bloody-code`), demo GIF, and eval runs on more agents (Codex done, Claude helpers done but less clean, Claude Code itself not done: `evals/RESULTS.md`). Known rule gaps from the new prompts: explain that two copies drift apart, and read the user's code before answering. After changing the rules, write new prompts; do not reuse `evals/holdout.json` as a fair check.
-  - Next to build: `--add` (puts a Blood starter into a project) and callers for Go, Rust, PHP, Ruby, and C#. The launch waits for these. The rules were reworded for any stack after the evals, so they need a new test.
+  - `--add` is done (`lib/add.cjs`; starter READMEs come from `templates/*/STARTER.md`). Next to build: callers for Go, Rust, PHP, Ruby, and C#. The launch waits for these. The rules were reworded for any stack after the evals, so they need a new test.
 - **Traps:**
+  - `--add` is all or nothing: one conflicting file means nothing is written. Do not change it to add "the files that fit", because that leaves a broken half starter.
+  - npm leaves `.gitignore` files out of packages, so the starter's `.gitignore` is written from `lib/add.cjs`, not copied from `templates/`.
   - Blood is installed in **WSL2 `Ubuntu-24.04`** (`~/.blood/bin/blood`), **not** natively on Windows.
   - Local Blood `v0.0.30` agent skill: `~/.blood/toolchains/v0.0.30/share/skill/SKILL.md`.
   - PowerShell 5.1 prepends a UTF-8 BOM when piping strings into `wsl -- bash -s` (start piped bash scripts with a blank line or comment).

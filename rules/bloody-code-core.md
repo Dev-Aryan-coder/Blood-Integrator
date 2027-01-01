@@ -25,6 +25,7 @@ Help the user add Blood to their project, in whatever stack it uses, where it re
 - **Missing tools:** list what is missing, say that Blood on Windows is experimental, mention Linux in WSL2 if disk space allows, and ask before downloading or installing anything. Label any Blood code you could not compile `UNTESTED`.
 
 ### Safety & workflow rules
+- To start a Blood integration, prefer a tested starter over writing one from memory: `node bin/bloody-code.cjs --add sidecar|wasm|spec <project>` from the [Bloody Code repo](https://github.com/Dev-Aryan-coder/Blood-Integrator). Ask the user first. It never overwrites files.
 - Check local tools before running Blood commands (on Windows, Blood is experimental and needs Clang, `lld-link`, MSVC Build Tools, and Windows SDK; prefer WSL2 Linux when space allows).
 - Never install Blood, Clang, or build tools silently — ask the user first.
 - Never claim Blood is faster without showing the real baseline vs Blood benchmark command and output. If you cannot run Blood locally, label templates and claims **untested**.

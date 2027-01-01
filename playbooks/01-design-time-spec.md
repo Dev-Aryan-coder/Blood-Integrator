@@ -11,6 +11,8 @@
 - The logic is simple CRUD or UI rendering with no concurrency or tricky invariants.
 - You plan to keep a Blood copy of business rules running alongside the real one (two copies drift apart and hide bugs).
 
+**Quick start:** `node bin/bloody-code.cjs --add spec <project>` puts a working sample in `blood/spec/`.
+
 ## Workflow
 1. Write down 2–4 plain invariants that must **never** break (example: *"Two users can never confirm the same slot at the same time"*).
 2. Read the live official Blood skill (`https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md`, baseline `v0.0.30`) and Blood's `pkg/verify` guide (`blood guide testing`).

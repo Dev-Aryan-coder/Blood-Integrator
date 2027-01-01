@@ -11,6 +11,8 @@
 - The logic is cryptography, TLS, password hashing, or auth (Blood's crypto/TLS is unaudited).
 - Transferring huge data back and forth across the JS↔Wasm boundary dominates runtime.
 
+**Quick start:** `node bin/bloody-code.cjs --add wasm <project>` puts a working sample in `blood/wasm/`.
+
 ## Workflow
 1. **Measure baseline first** in JS/TS on a real input and record output checksums.
 2. Read the live official Blood skill (`https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md`, baseline `v0.0.30`) and Blood's `docs/targets.md` for current WebAssembly flags (requires `wasm-ld`).

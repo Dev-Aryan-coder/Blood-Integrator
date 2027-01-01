@@ -12,6 +12,8 @@
 - The task involves auth, JWT/OAuth, TLS, cryptography, payments, or direct database queries.
 - You cannot build/bundle the binary for your deployment OS (remember: Blood on Windows is experimental in `0.x`).
 
+**Quick start:** `node bin/bloody-code.cjs --add sidecar <project>` puts a working sample in `blood/sidecar/`.
+
 ## Workflow
 1. **Measure baseline first** in the existing stack using a real, pinned input file. Record runtime and checksum.
 2. Read the live official Blood skill (`https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md`, baseline `v0.0.30`).
